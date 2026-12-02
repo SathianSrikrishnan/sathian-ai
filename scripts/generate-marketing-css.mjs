@@ -21,7 +21,7 @@ function visit(file) {
     if (dependency) visit(dependency)
   }
 }
-for (const entry of ['layout.tsx', 'page.tsx', 'village/page.tsx', 'not-found.tsx', 'error.tsx', 'global-error.tsx', 'loading.tsx']) visit(path.join(app, entry))
+for (const entry of ['layout.tsx', 'page.tsx', 'tribe/page.tsx', 'not-found.tsx', 'error.tsx', 'global-error.tsx', 'loading.tsx']) visit(path.join(app, entry))
 const text = [...visited].map(file => fs.readFileSync(file, 'utf8')).join('\n')
 const original = fs.readFileSync(path.join(app, 'globals.css'), 'utf8').replace(/\r\n/g, '\n')
 const sourceHash = createHash('sha256').update(original).digest('hex')
@@ -72,7 +72,7 @@ for (const [name, value] of [['marketing-critical.css', critical], ['secondary-s
 }
 // New secondary UI routes must explicitly retain the original complete styles.
 for (const entry of fs.readdirSync(app, { withFileTypes: true })) {
-  if (!entry.isDirectory() || ['api', 'village'].includes(entry.name)) continue
+  if (!entry.isDirectory() || ['api', 'tribe', 'village'].includes(entry.name)) continue
   const folder = path.join(app, entry.name)
   const hasPage = directory => fs.readdirSync(directory, { withFileTypes: true }).some(item => item.isDirectory() ? hasPage(path.join(directory, item.name)) : item.name === 'page.tsx')
   if (!hasPage(folder)) continue

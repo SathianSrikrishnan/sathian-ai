@@ -24,9 +24,14 @@ const nextConfig = {
       { source: '/piano', destination: 'https://ccac-piano-playground.sathians.chatgpt.site', permanent: false },
       { source: '/ccac/studio', destination: 'https://ccac-piano-playground.sathians.chatgpt.site/studio', permanent: false },
       {
+        source: '/village',
+        destination: '/tribe',
+        permanent: true,
+      },
+      {
         source: '/:path*',
         has: [{ type: 'host', value: 'toothfairy.sathian.ai' }],
-        destination: 'https://toothfairy.network',
+        destination: 'https://toothfairybank.com',
         permanent: true,
       },
       {
@@ -46,12 +51,12 @@ const nextConfig = {
       },
       {
         source: '/toothfairy',
-        destination: 'https://toothfairy.network',
+        destination: 'https://toothfairybank.com',
         permanent: true,
       },
       {
         source: '/toothfairy/:path*',
-        destination: 'https://toothfairy.network',
+        destination: 'https://toothfairybank.com',
         permanent: true,
       },
     ]

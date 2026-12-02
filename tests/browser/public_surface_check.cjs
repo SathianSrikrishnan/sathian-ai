@@ -14,10 +14,10 @@ const surfaces = [
   { path: '/farcaster/library', heading: 'Short explanations.', title: 'Farcaster and Network School, explained | Sathian' },
   { path: '/writings/keep-the-internet-open', heading: 'Keep the Internet Open.', title: 'Keep the Internet Open — sathian.ai' },
   { path: '/projects/family-art-pod', heading: 'A little masterpiece. A home of its own.', title: 'Family Art Pod | Sathian' },
-  { path: '/', heading: 'Bring the Tooth Fairy to Your Child’s Village', title: 'Sathian Srikrishnan | Tooth Fairy Network' },
-  { path: '/village', heading: "A child’s network is their village.", title: "Tooth Fairy Network | A parent-controlled child's network" },
+  { path: '/', heading: 'Bring the Tooth Fairy to Your Child’s Tribe', title: 'Sathian Srikrishnan | Tooth Fairy Bank' },
+  { path: '/tribe', heading: "A child’s network is their tribe.", title: "Tooth Fairy Bank | A parent-controlled child's tribe" },
   { path: '/privacy', heading: 'Privacy.', title: 'Privacy | Sathian' },
-  { path: '/about', heading: "Hi, I'm Sathian.", title: 'About Sathian Srikrishnan | Founder, Tooth Fairy Network' },
+  { path: '/about', heading: "Hi, I'm Sathian.", title: 'About Sathian Srikrishnan | Founder, Tooth Fairy Bank' },
   { path: '/links', heading: 'A few ways in.', title: 'Links | Sathian' },
   { path: '/writings', heading: 'Writing.', title: 'Writing | sathian.ai' },
   { path: '/hackathons', heading: 'Ideas meet the clock.', title: 'Hackathons | sathian.ai' },
@@ -190,7 +190,7 @@ async function verifyViewport(browser, label, viewport) {
     }
     if (surface.path === '/') {
       assert(await page.locator('[aria-labelledby="home-moments-title"]').count() === 0, 'unrequested personal gallery removed')
-      assert(await page.locator('.village-home-art img').count() === 1, 'one active image within existing hero carousel')
+      assert(await page.locator('.tribe-home-art img').count() === 1, 'one active image within existing hero carousel')
       assert(await page.locator('.founder-question-row article img').count() === 5, 'one active artwork in each of the five questions')
       assert(await page.locator('.founder-question-row [aria-roledescription="carousel"]').count() === 3, 'Where, When and Why each have a mini carousel')
       assert(await page.locator('.founder-question-row summary button').count() === 0, 'carousel controls stay outside disclosure summaries')
@@ -305,14 +305,14 @@ async function verifyViewport(browser, label, viewport) {
         const pause = carousel.getByRole('button', { name: 'Pause automatic rotation', exact: true })
         if (await pause.count()) await pause.click()
       }
-      const artworkImages = page.locator('.village-home-art img, .founder-question-row img')
+      const artworkImages = page.locator('.tribe-home-art img, .founder-question-row img')
       for (const image of await artworkImages.all()) {
         await image.scrollIntoViewIfNeeded()
         await image.evaluate(img => img.decode())
         assert(await image.evaluate(img => img.naturalWidth > 0), 'approved homepage artwork decodes')
       }
       if (proofDirectory) {
-        await page.locator('.village-home-hero').screenshot({ path: join(proofDirectory, `${label}-home-hero.png`) })
+        await page.locator('.tribe-home-hero').screenshot({ path: join(proofDirectory, `${label}-home-hero.png`) })
         await page.locator('.founder-quick-questions').screenshot({ path: join(proofDirectory, `${label}-home-questions.png`) })
       }
       const firstQuestion = page.locator('.founder-question-row summary').first()

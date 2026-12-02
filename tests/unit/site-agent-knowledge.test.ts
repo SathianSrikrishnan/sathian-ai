@@ -58,7 +58,7 @@ describe('canonical site-agent public knowledge', () => {
   })
 
   it.each([
-    ['project-tooth-fairy-network', 'https://toothfairy.network'],
+    ['project-tooth-fairy-network', 'https://toothfairybank.com'],
     ['project-autoquote-automator', 'https://ontario-all-quote-agent.vercel.app'],
     ['project-solana-ecosystem-observatory', 'https://sathiansrikrishnan.github.io/solana-ecosystem-dashboard/'],
     ['project-clinicalguard', 'https://sathian.ai/projects/clinicalguard'],
@@ -75,14 +75,15 @@ describe('canonical site-agent public knowledge', () => {
     expect(card?.tags.length).toBeGreaterThan(2)
   })
 
-  it('uses current TFN rails and delayed funding without implying Ethereum availability', () => {
+  it('uses current Tooth Fairy Bank rails and positioning without implying Ethereum availability or APY', () => {
     const tfn = cards.find((card) => card.id === 'project-tooth-fairy-network')
     const currentWork = cards.find((card) => card.id === 'current-public-work')
 
-    expect(tfn?.body).toContain('Dollars, Bitcoin or Solana')
-    expect(tfn?.body).toContain('seven days after payment')
+    expect(tfn?.body).toContain('100% pure US Dollars (USDC)')
+    expect(tfn?.body).toContain('$5 Starter Coin Envelope')
+    expect(tfn?.body).toContain('$49 Starter Vault')
     expect(tfn?.body).toContain('does not mean an Ethereum product rail is available')
-    expect(currentWork?.body).toContain('primary public build is Tooth Fairy Network')
+    expect(currentWork?.body).toContain('primary public build is Tooth Fairy Bank')
     expect(currentWork?.body).not.toMatch(/AI practice/i)
     expect(cards.some((card) => card.id === 'toothlight-devnet-ownership-proof')).toBe(false)
   })

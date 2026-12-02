@@ -9,12 +9,12 @@ import { PROOF } from '@/content/proof'
 import { SATHIAN_PERSON_SCHEMA } from '@/lib/site-identity'
 import { FollowSath } from '@/components/FollowSath'
 
-const GIFT_HREF = 'https://toothfairy.network/?utm_source=sathian.ai&utm_medium=referral&utm_campaign=about'
+const GIFT_HREF = 'https://toothfairybank.com/?utm_source=sathian.ai&utm_medium=referral&utm_campaign=about'
 
 export const metadata: Metadata = {
-  title: { absolute: 'About Sathian Srikrishnan | Founder, Tooth Fairy Network' },
+  title: { absolute: 'About Sathian Srikrishnan | Founder, Tooth Fairy Bank' },
   description:
-    'Sathian Srikrishnan is a founder and dad in Toronto building Tooth Fairy Network: a child’s first digital wallet and a personalized Vault Book, given by the people who love them.',
+    'Sathian Srikrishnan is a founder and dad in Toronto building Tooth Fairy Bank: a child’s first pure US Dollar (USDC) vault and Starter Coin Envelopes, given by the people who love them.',
   alternates: { canonical: '/about' },
   openGraph: {
     title: 'About Sathian Srikrishnan',
@@ -30,7 +30,7 @@ const START_HERE = [
   {
     kicker: 'THE STORY',
     title: 'Watch Proof',
-    text: 'Why I’m building Tooth Fairy Network, in seven short chapters.',
+    text: 'Why I’m building Tooth Fairy Bank, in seven short chapters.',
     href: PROOF.href,
     event: 'proof_opened',
     image: '/proof-assets/product-samples-20261028/sample-front.webp',
@@ -111,19 +111,20 @@ export default function AboutPage() {
           <h2 id="about-building">What I&apos;m building</h2>
           <article className="minimal-featured-project">
             <div className="minimal-project-copy">
-              <h3>Tooth Fairy Network</h3>
+              <h3>Tooth Fairy Bank</h3>
               <p>
-                A child&apos;s first digital wallet, and a personalized Vault Book to keep.
-                Grandparents, aunts and uncles give it as a gift. The parent holds the key.
+                A child&apos;s first pure US Dollar (USDC) vault and Starter Coin Envelopes, led by
+                their parent and funded by their tribe. Start free with a $5 Starter Coin Envelope
+                or give the $49 Starter Vault with a 6×4 Fridge Card.
               </p>
-              <TrackedLink href={GIFT_HREF} event="gift_cta_clicked" placement="about_tfn" className="minimal-text-link">
-                See the gift
+              <TrackedLink href="/tribe" event="tribe_opened" placement="about_tfn" className="minimal-text-link">
+                Claim your free $5 envelope
               </TrackedLink>
             </div>
             <TrackedLink href={GIFT_HREF} event="gift_cta_clicked" placement="about_tfn_image" className="minimal-project-media">
               <Image
                 src="/projects/tooth-fairy-network/family-storybook-hero.webp"
-                alt="Tanda the tooth fairy beside a glowing Vault Book"
+                alt="Tanda the tooth fairy beside a glowing Starter Vault"
                 fill
                 sizes="(max-width: 760px) 100vw, 58vw"
               />
@@ -138,7 +139,7 @@ export default function AboutPage() {
             AI, crypto, and building software with my own hands.
           </p>
           <p>
-            Tooth Fairy Network started at home, with one question. What if the coin under the
+            Tooth Fairy Bank started at home, with one question. What if the coin under the
             pillow was the start of something a child could keep? I write about what works and
             what doesn&apos;t along the way.
           </p>

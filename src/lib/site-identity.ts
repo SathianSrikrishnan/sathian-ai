@@ -8,11 +8,11 @@ export const SATHIAN_PERSON_SCHEMA = {
   alternateName: ['Sathian', 'Sathian S.'],
   url: 'https://sathian.ai/about',
   image: 'https://sathian.ai/sathian-profile.png',
-  jobTitle: 'Founder, Tooth Fairy Network',
+  jobTitle: 'Founder, Tooth Fairy Bank',
   worksFor: {
     '@type': 'Organization',
-    name: 'Tooth Fairy Network',
-    url: 'https://toothfairy.network',
+    name: 'Tooth Fairy Bank',
+    url: 'https://toothfairybank.com',
   },
   homeLocation: {
     '@type': 'Place',

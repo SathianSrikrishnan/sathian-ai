@@ -44,11 +44,11 @@ describe('bounded public answer service', () => {
     'sends buyer question %s straight to the tracked gift page', async (message) => {
       const model = { generate: vi.fn(async () => 'unexpected') }
       const result = await answerAgentQuestion({ message, page: '/', policy, cards: getPublicProfileMemoryCards() }, { model })
-      expect(result.answer).toContain('US$59')
+      expect(result.answer).toContain('$49 Starter Vault')
       expect(result.answer).toContain('not a bank account')
       expect(result.nextAction).toEqual({
         label: 'Give a gift',
-        href: 'https://toothfairy.network/?utm_source=sathian.ai&utm_medium=site-agent&utm_campaign=agent',
+        href: 'https://toothfairybank.com/?utm_source=sathian.ai&utm_medium=site-agent&utm_campaign=agent',
       })
       expect(model.generate).not.toHaveBeenCalled()
     })
@@ -57,7 +57,7 @@ describe('bounded public answer service', () => {
       const model = { generate: vi.fn(async () => 'unexpected') }
       const result = await answerAgentQuestion({ message, page: '/', policy, cards: getPublicProfileMemoryCards() }, { model })
       expect(result.answer).toContain('founder and dad in Toronto')
-      expect(result.answer).toContain('Tooth Fairy Network')
+      expect(result.answer).toContain('Tooth Fairy Bank')
       expect(result.nextAction).toEqual({ label: 'Read his story', href: '/about' })
       expect(model.generate).not.toHaveBeenCalled()
     })
@@ -418,13 +418,13 @@ describe('bounded public answer service', () => {
     }, { model })
 
     expect(result.modelUsed).toBe(false)
-    expect(result.answer).toContain('Dollars, Bitcoin or Solana')
-    expect(result.answer).toContain('seven days after payment')
+    expect(result.answer).toContain('100% pure US Dollars (USDC)')
+    expect(result.answer).toContain('$5 Starter Coin Envelope')
     expect(result.answer).toContain('does not mean an Ethereum product rail is available')
-    expect(result.sources).toEqual(['https://toothfairy.network'])
+    expect(result.sources).toEqual(['https://toothfairybank.com'])
     expect(result.nextAction).toEqual({
-      label: 'Visit Tooth Fairy Network',
-      href: 'https://toothfairy.network',
+      label: 'Visit Tooth Fairy Bank',
+      href: 'https://toothfairybank.com',
     })
     expect(model.generate).not.toHaveBeenCalled()
   })
@@ -481,7 +481,7 @@ describe('bounded public answer service', () => {
 
     expect(result.modelUsed).toBe(false)
     expect(result.unknown).toBe(false)
-    expect(result.answer).toContain('Tooth Fairy Network is the consumer product')
+    expect(result.answer).toContain('Tooth Fairy Bank is the consumer product')
     expect(result.answer).toContain('Solana is one of the public networks underneath it')
     expect(result.nextAction?.label).toBe('Open the Solana guide')
     expect(model.generate).not.toHaveBeenCalled()
@@ -506,7 +506,7 @@ describe('bounded public answer service', () => {
 
     expect(writing.nextAction?.href).toBe('/writings')
     expect(writing.nextAction?.label).toContain('writing')
-    expect(crypto.nextAction).toEqual({ label: 'Visit Tooth Fairy Network', href: 'https://toothfairy.network' })
+    expect(crypto.nextAction).toEqual({ label: 'Visit Tooth Fairy Bank', href: 'https://toothfairybank.com' })
   })
 
   it('answers whether archived projects are current from reviewed lifecycle status', async () => {

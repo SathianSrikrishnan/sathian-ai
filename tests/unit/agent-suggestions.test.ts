@@ -14,7 +14,7 @@ describe('site-agent suggestion actions', () => {
 
     expect(giveGift).toEqual({
       id: 'give-gift',
-      label: 'Give a child their first wallet',
+      label: 'Give a child their first US Dollar vault',
       action: 'submit_question',
       message: 'How do I give a child their first digital wallet?',
     })

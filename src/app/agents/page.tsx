@@ -14,7 +14,7 @@ const entryPoints = [
   {
     label: 'Projects',
     href: '/#now',
-    note: 'Current products and experiments, including Tooth Fairy Network.',
+    note: 'Current products and experiments, including Tooth Fairy Bank.',
   },
   {
     label: 'Hackathons',

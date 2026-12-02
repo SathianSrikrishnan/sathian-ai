@@ -27,7 +27,7 @@ assert(chatFiles.length > 0, 'Chat bundle must be identifiable for the intent-lo
       page.on('request', request => requested.push(request.url()))
       page.on('response', response => { if (/\/_next\/static\/css\//.test(response.url())) servedStyles.push(response.text().catch(() => '')); })
       if (publicBuild) page.on('response', response => { if (/\/_next\/static\/chunks\/.*\.js(?:\?|$)/.test(response.url())) servedScripts.push(response.text().catch(() => '')); })
-      for (const route of ['/', '/village']) {
+      for (const route of ['/', '/tribe']) {
         requested.length = 0
         servedScripts.length = 0
         servedStyles.length = 0
@@ -38,19 +38,19 @@ assert(chatFiles.length > 0, 'Chat bundle must be identifiable for the intent-lo
         assert(!(await Promise.all(servedStyles)).some(text => text.includes('--secondary-surface-styles')), `${route}: secondary styles downloaded speculatively before navigation`)
         assert(!(await chatLoaded()), `${route}: closed chat downloaded its full bundle`)
         assert(!requested.some(url => url.includes('founder-film-final.mp4')), `${route}: film downloaded before play`)
-        const cta = page.locator(route === '/' ? '.village-home-hero .about-button--primary' : '.village-vsl-next .about-button--primary').first()
+        const cta = page.locator(route === '/' ? '.tribe-home-hero .about-button--primary' : '.tribe-vsl-next .about-button--primary').first()
         const box = await cta.boundingBox()
         assert(box && box.y >= 0 && box.y + box.height <= height, `${route} ${width}: primary CTA must be in the initial viewport`)
-        if (route === '/village') {
+        if (route === '/tribe') {
           assert(!requested.some(url => url.includes('/village/process-oct31/parent-vault-background.webp')), 'Obsolete CSS must not download a second full-size backdrop')
-          assert(!requested.some(url => { const request = new URL(url); return request.pathname === '/' && request.searchParams.has('_rsc') }), 'Village must not speculatively hydrate the Home destination before navigation')
+          assert(!requested.some(url => { const request = new URL(url); return request.pathname === '/' && request.searchParams.has('_rsc') }), 'Tribe must not speculatively hydrate the Home destination before navigation')
           assert(await page.locator('link[rel=preload][as=image][href="/village/performance-nov2/founder-film-poster.webp"]').count() === 1, 'Video poster should be discovered before decorative art')
-          assert(await page.locator('img.village-vsl-backdrop[fetchpriority=low]').count() === 1, 'Approved backdrop must remain without competing with the poster')
+          assert(await page.locator('img.tribe-vsl-backdrop[fetchpriority=low]').count() === 1, 'Approved backdrop must remain without competing with the poster')
         }
         assert((await page.locator('link[rel=canonical]').getAttribute('href')).replace(/\/$/, '') === `https://sathian.ai${route === '/' ? '' : route}`, `${route}: canonical changed`)
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${route}: overflow`)
-        if (route === '/village') {
-          const video = page.locator('video.village-vsl-film')
+        if (route === '/tribe') {
+          const video = page.locator('video.tribe-vsl-film')
           assert(await video.getAttribute('preload') === 'none', 'Founder film must wait for play')
           assert(await video.getAttribute('autoplay') === null, 'No video autoplay')
           assert(await video.locator('track[kind=captions]').count() === 1, 'Captions retained')
@@ -64,7 +64,7 @@ assert(chatFiles.length > 0, 'Chat bundle must be identifiable for the intent-lo
         // Reveal lazy pictures only for the full-page review capture, after intent/budget assertions.
         await page.locator('main img').evaluateAll(images => images.forEach(image => { image.loading = 'eager' }))
         await page.waitForFunction(() => [...document.querySelectorAll('main img')].every(image => image.complete && image.naturalWidth > 0), undefined, { timeout: 60000 })
-        await page.screenshot({ path: path.join(out, `marketing-${route === '/' ? 'home' : 'village'}-${width}.png`), fullPage: true })
+        await page.screenshot({ path: path.join(out, `marketing-${route === '/' ? 'home' : 'tribe'}-${width}.png`), fullPage: true })
         if (route === '/') {
           await page.getByRole('button', { name: /Ask Sathian/ }).click()
           await page.getByRole('textbox', { name: 'Ask a question', exact: true }).waitFor()

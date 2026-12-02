@@ -90,7 +90,7 @@ export function ArtworkCarousel({ slides, label, sizes, hero = false }: Props) {
   const picture = <Image className={styles.picture} src={slide.src} alt={slide.alt} width={slide.width} height={slide.height} sizes={sizes} quality={65} priority={hero && index === 0} loading={hero && index === 0 ? undefined : 'lazy'} onLoad={() => setImageLoaded(true)} />
 
   return (
-    <div ref={root} className={`${hero ? 'village-home-art' : styles.mini} ${styles.carousel}`} role="region" aria-roledescription="carousel" aria-label={label} data-slide={index + 1} data-ready={ready === next} data-running={rotating} data-image-count={slides.length}
+    <div ref={root} className={`${hero ? 'tribe-home-art' : styles.mini} ${styles.carousel}`} role="region" aria-roledescription="carousel" aria-label={label} data-slide={index + 1} data-ready={ready === next} data-running={rotating} data-image-count={slides.length}
       onPointerEnter={event => { if (event.pointerType === 'mouse') setHovered(true) }} onPointerLeave={event => { if (event.pointerType === 'mouse') setHovered(false) }} onFocusCapture={event => { if ((event.target as HTMLElement).matches(':focus-visible')) setRunning(false) }}>
       <div className={styles.frame}>
         <div className={styles.slide} aria-live={running ? 'off' : 'polite'} aria-atomic="true">

@@ -23,7 +23,7 @@ describe('sathian.ai relaunch surface', () => {
   const homepage = `${page}\n${homeClient}\n${siteProjects}`
   const publicBuildRecord = `${agentIndex}\n${publicBuildNotes}`
 
-  it('leads with the Village gift and preserves the live site agent', () => {
+  it('leads with the Tribe gift and preserves the live site agent', () => {
     // Owner, Oct 27: full name visible; the agent-manager title retired for founder + dad.
     expect(homepage).toContain('>SATHIAN SRIKRISHNAN</span>')
     expect(homepage).not.toContain('SATHN')
@@ -31,7 +31,7 @@ describe('sathian.ai relaunch surface', () => {
     expect(homepage).toContain('FOUNDER + DAD')
     expect(homepage).toContain('minimal-home-mission')
     expect(homepage).toContain('TORONTO')
-    expect(homepage).toContain('Bring the Tooth Fairy to Your Child’s Village')
+    expect(homepage).toContain('Bring the Tooth Fairy to Your Child’s Tribe')
     expect(rootLayout.match(/title: 'Sathian Srikrishnan \| Digital Experiments'/g)).toHaveLength(3)
     expect(siteIdentity).toContain("name: 'Sathian'")
     expect(siteIdentity).not.toContain('SATHN')
@@ -137,7 +137,7 @@ describe('sathian.ai relaunch surface', () => {
     const durableTfnSurface = `${homeClient}\n${releaseRegistry}\n${socialRegistry}\n${siteProjects}`
     expect(durableTfnSurface).toContain('Draw with Tanda')
     expect(durableTfnSurface).toContain("youtubeVideoId: 'ZoY1ZEzJymY'")
-    expect(durableTfnSurface).toContain('https://toothfairy.network')
+    expect(durableTfnSurface).toContain('https://toothfairybank.com')
     expect(homeClient).toContain('toothFairySocialLinks.map')
     expect(existsSync(new URL('../../public/projects/tooth-fairy-network/draw-finn-thumbnail.jpg', import.meta.url))).toBe(true)
   })
@@ -171,7 +171,7 @@ describe('sathian.ai relaunch surface', () => {
 
   it('keeps the homepage focused and moves older builds to Hackathons', () => {
     const hackathons = readOptional('src/app/hackathons/page.tsx')
-    expect(homepage).toContain('Tooth Fairy Network')
+    expect(homepage).toContain('Tooth Fairy Bank')
     expect(homepage).not.toContain('New to Solana?')
     expect(homeClient).toContain('MORE_SITE_PROJECTS.map')
     expect(homeClient).toContain('href="/hackathons"')

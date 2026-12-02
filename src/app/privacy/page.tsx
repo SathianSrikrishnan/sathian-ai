@@ -26,8 +26,8 @@ const sections = [
     body: 'I do not sell your information or share it for advertising.',
   },
   {
-    heading: 'Tooth Fairy Network',
-    body: 'Purchases and family accounts happen on toothfairy.network, which has its own privacy policy.',
+    heading: 'Tooth Fairy Bank',
+    body: 'Purchases and family accounts happen on toothfairybank.com, which has its own privacy policy.',
   },
 ]
 
@@ -51,7 +51,7 @@ export default function PrivacyPage() {
           </section>
         ))}
         <p>
-          <a href="https://toothfairy.network/privacy">Tooth Fairy Network privacy policy ↗</a>
+          <a href="https://toothfairybank.com/privacy">Tooth Fairy Bank privacy policy ↗</a>
         </p>
         <p className="hub-mono">Updated October 27, 2026</p>
       </main>

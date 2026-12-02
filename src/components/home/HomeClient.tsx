@@ -21,7 +21,7 @@ import {
 import { toothFairySocialLinks } from '@/lib/social-links'
 import { LATEST_WRITING } from '@/content/latest-writing'
 
-const HOME_GIFT_HREF = 'https://toothfairy.network/?utm_source=sathian.ai&utm_medium=referral&utm_campaign=home'
+const HOME_GIFT_HREF = 'https://toothfairybank.com/?utm_source=sathian.ai&utm_medium=referral&utm_campaign=home'
 
 export interface HomeWriting {
   title: string
@@ -70,18 +70,18 @@ export function HomeClient({ writings }: HomeClientProps) {
       <SiteNav />
 
       <main>
-        <header className="minimal-home-hero minimal-container village-home-hero">
+        <header className="minimal-home-hero minimal-container tribe-home-hero">
           <div>
             <p className="minimal-kicker minimal-home-identity"><span className="minimal-home-identity__part">SATHIAN SRIKRISHNAN</span><span className="minimal-home-identity__part">FOUNDER + DAD</span><span className="minimal-home-identity__part">TORONTO</span></p>
-            <h1>Bring the Tooth Fairy to Your Child’s Village</h1>
+            <h1>Bring the Tooth Fairy to Your Child’s Tribe</h1>
             <p className="minimal-home-mission">I build for my children, and families like ours.</p>
             <NetworkBenefits />
-            <p>Parents choose the village and control the wallet.</p>
+            <p>Parents choose the tribe and control the pure US Dollar vault.</p>
             <div className="about-actions">
-              <TrackedLink href="/village" event="village_opened" properties={{ placement: 'homepage_hero' }} className="about-button about-button--primary">See the Tooth Fairy Network gift</TrackedLink>
+              <TrackedLink href="/tribe" event="tribe_opened" properties={{ placement: 'homepage_hero' }} className="about-button about-button--primary">Claim your free $5 envelope</TrackedLink>
               <Link href="/about" prefetch={false} className="about-button">Meet Sathian</Link>
             </div>
-            <p className="first20-note">I’m inviting families to try a free printed Proof with US$10 to start.</p>
+            <p className="first20-note">Start free ($0) with a $5 Starter Coin Envelope ($1 Child Vault + $2 Parent + $2 Giver) in 100% pure US Dollars — works in iMessage, WhatsApp or SMS.</p>
           </div>
           <HomeHeroCarousel />
         </header>
@@ -98,9 +98,9 @@ export function HomeClient({ writings }: HomeClientProps) {
         <section className="minimal-section minimal-container founder-quick-questions" aria-label="Who, what, where, when and why">
           <div className="founder-question-row">
             <article className={artworkStyles.card}><QuestionArtwork src="/village/review-oct31/who-dad.webp" alt="Illustration of Sathian drawing at a table" /><details><summary><span className="founder-question-title">Who I am.</span><span className="founder-question-prompt" aria-hidden="true">+</span></summary><p>A dad and builder in Toronto. <Link href="/about">My story</Link>.</p></details></article>
-            <article className={artworkStyles.card}><QuestionArtwork src="/village/review-oct31/what-gift.webp" alt="Illustration of Tanda with a printed Proof, a piggy bank and digital wallet" /><details><summary><span className="founder-question-title">What I build.</span><span className="founder-question-prompt" aria-hidden="true">+</span></summary><p>A keepsake, a first wallet and a parent-led village. <Link href="/village">See the gift</Link>.</p></details></article>
+            <article className={artworkStyles.card}><QuestionArtwork src="/village/review-oct31/what-gift.webp" alt="Illustration of Tanda with a printed Proof, a piggy bank and digital wallet" /><details><summary><span className="founder-question-title">What I build.</span><span className="founder-question-prompt" aria-hidden="true">+</span></summary><p>A keepsake, a pure US Dollar vault and a parent-led tribe. <Link href="/tribe">Claim your free $5 envelope</Link>.</p></details></article>
             <article className={artworkStyles.card}><ArtworkCarousel slides={HOME_QUESTION_SLIDES.where} label="Where to begin" sizes="(max-width: 760px) 44vw, 210px" /><details><summary><span className="founder-question-title">Where to begin.</span><span className="founder-question-prompt" aria-hidden="true">+</span></summary><p>Free stories and simple lessons. <Link href="/learn">Learn with Tanda</Link>.</p></details></article>
-            <article className={artworkStyles.card}><ArtworkCarousel slides={HOME_QUESTION_SLIDES.when} label="When to start" sizes="(max-width: 760px) 44vw, 210px" /><details><summary><span className="founder-question-title">When to start.</span><span className="founder-question-prompt" aria-hidden="true">+</span></summary><p>A lost tooth, a birthday, a small milestone. <Link href="/village#ask">Ask about a gift</Link>.</p></details></article>
+            <article className={artworkStyles.card}><ArtworkCarousel slides={HOME_QUESTION_SLIDES.when} label="When to start" sizes="(max-width: 760px) 44vw, 210px" /><details><summary><span className="founder-question-title">When to start.</span><span className="founder-question-prompt" aria-hidden="true">+</span></summary><p>A lost tooth, a birthday, a small milestone. <Link href="/tribe#ask">Claim your free $5 envelope</Link>.</p></details></article>
             <article className={artworkStyles.card}><ArtworkCarousel slides={HOME_QUESTION_SLIDES.why} label="Why it matters" sizes="(max-width: 760px) 44vw, 210px" /><details><summary><span className="founder-question-title">Why it matters.</span><span className="founder-question-prompt" aria-hidden="true">+</span></summary><p>Keep their art. Bring their people closer. <a href="https://proof.sathian.ai/">Watch the story</a>.</p></details></article>
           </div>
         </section>
@@ -115,7 +115,7 @@ export function HomeClient({ writings }: HomeClientProps) {
                     <div className="minimal-tfn-title">
                       <Image
                         src="/projects/tooth-fairy-network/tanda-profile.png"
-                        alt="Tanda, the Tooth Fairy Network guide"
+                        alt="Tanda, the Tooth Fairy Bank guide"
                         width={58}
                         height={58}
                       />
@@ -132,7 +132,7 @@ export function HomeClient({ writings }: HomeClientProps) {
                       event="gift_cta_clicked"
                       properties={{ placement: 'homepage_tfn' }}
                     >
-                      Give a child their first wallet
+                      Give a child their first US Dollar vault
                     </TrackedAnchor>
                   ) : (
                     <a href={project.href} target="_blank" rel="noopener noreferrer" className="minimal-text-link">
@@ -140,7 +140,7 @@ export function HomeClient({ writings }: HomeClientProps) {
                     </a>
                   )}
                   {index === 0 && (
-                    <nav className="minimal-tfn-socials" aria-label="Tooth Fairy Network social channels">
+                    <nav className="minimal-tfn-socials" aria-label="Tooth Fairy Bank social channels">
                       {toothFairySocialLinks.map((link) => (
                         <TrackedAnchor
                           key={link.label}

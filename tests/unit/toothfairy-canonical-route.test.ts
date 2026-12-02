@@ -2,7 +2,20 @@ import { describe, expect, it } from 'vitest'
 
 import nextConfig from '../../next.config.js'
 
-describe('Tooth Fairy Network canonical routing', () => {
+describe('Tooth Fairy Bank canonical routing', () => {
+  it('permanently redirects legacy /village to /tribe', async () => {
+    expect(nextConfig.redirects).toBeTypeOf('function')
+    if (!nextConfig.redirects) return
+
+    const redirects = await nextConfig.redirects()
+
+    expect(redirects).toContainEqual({
+      source: '/village',
+      destination: '/tribe',
+      permanent: true,
+    })
+  })
+
   it('permanently redirects the legacy Sathian.ai landing page to the current product site', async () => {
     expect(nextConfig.redirects).toBeTypeOf('function')
     if (!nextConfig.redirects) return
@@ -11,7 +24,7 @@ describe('Tooth Fairy Network canonical routing', () => {
 
     expect(redirects).toContainEqual({
       source: '/toothfairy',
-      destination: 'https://toothfairy.network',
+      destination: 'https://toothfairybank.com',
       permanent: true,
     })
   })
@@ -24,7 +37,7 @@ describe('Tooth Fairy Network canonical routing', () => {
 
     expect(redirects).toContainEqual({
       source: '/toothfairy/:path*',
-      destination: 'https://toothfairy.network',
+      destination: 'https://toothfairybank.com',
       permanent: true,
     })
   })
@@ -38,7 +51,7 @@ describe('Tooth Fairy Network canonical routing', () => {
     expect(redirects).toContainEqual({
       source: '/:path*',
       has: [{ type: 'host', value: 'toothfairy.sathian.ai' }],
-      destination: 'https://toothfairy.network',
+      destination: 'https://toothfairybank.com',
       permanent: true,
     })
   })

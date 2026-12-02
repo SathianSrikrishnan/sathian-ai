@@ -15,7 +15,7 @@ import {
 } from '@/content/site-projects'
 
 const PROFILE_SOURCE = 'https://sathian.ai/'
-export const TFN_GIFT_HREF = 'https://toothfairy.network/?utm_source=sathian.ai&utm_medium=site-agent&utm_campaign=agent'
+export const TFN_GIFT_HREF = 'https://toothfairybank.com/?utm_source=sathian.ai&utm_medium=site-agent&utm_campaign=agent'
 const TFN_MAINNET_PROGRAM ='https://solscan.io/account/FqCSNerRsjdxamLyiyTvqiGKZ4vnfYngLUuTKtSi7RTC'
 
 function projectToPublicMemoryCard(project: PublicSiteProject): PublicMemoryCard {
@@ -62,8 +62,8 @@ function currentPublicWorkCard(): PublicMemoryCard {
     slug: 'current-public-work',
     title: 'What Sathian is building now',
     body: `Sathian's primary public build is ${primary?.name}. ${otherActiveSummary} Learn with Tanda at https://sathian.ai/learn is the free family-learning side: illustrated stories, short lessons and drawing videos. ${joinProjectNames(ARCHIVE_SITE_PROJECTS)} are archived portfolio projects, not current active builds.`,
-    summary: 'Tooth Fairy Network first, supported by public learning, content, and a small active project portfolio.',
-    tags: ['current-work', 'building-now', 'projects', 'digital-experiments', 'portfolio', 'tooth-fairy-network'],
+    summary: 'Tooth Fairy Bank first, supported by public learning, content, and a small active project portfolio.',
+    tags: ['current-work', 'building-now', 'projects', 'digital-experiments', 'portfolio', 'tooth-fairy-bank', 'tooth-fairy-network'],
     source: { ref: 'https://sathian.ai/', kind: 'published_page' },
     validFrom: lastReviewedAt ? `${lastReviewedAt}T00:00:00.000Z` : null,
     validUntil: null,
@@ -95,7 +95,7 @@ export function getPublicProfileMemoryCards(): PublicMemoryCard[] {
       id: 'profile-search-identity',
       slug: 'sathian-search-identity',
       title: 'Sathian Srikrishnan',
-      body: 'Sathian Srikrishnan is a founder and dad in Toronto. He builds products people love, starting with the ones his own children need. Today that is Tooth Fairy Network: a child’s first digital wallet and a personalized Vault Book, given by the people who love them. After ten years leading a startup he co-founded, he stepped away in 2025 to learn and build again, and he writes about what worked and what didn’t. He publishes publicly as Sathian.',
+      body: 'Sathian Srikrishnan is a founder and dad in Toronto. He builds products people love, starting with the ones his own children need. Today that is Tooth Fairy Bank: a child’s first pure US Dollar (USDC) vault and Starter Coin Envelopes, led by their parent and funded by their tribe. After ten years leading a startup he co-founded, he stepped away in 2025 to learn and build again, and he writes about what worked and what didn’t. He publishes publicly as Sathian.',
       summary: 'The canonical public identity connecting Sathian, Sathian Srikrishnan, and sathian.ai.',
       tags: ['bio', 'identity', 'sathian', 'sathian-srikrishnan'],
       source: { ref: 'https://sathian.ai/about', kind: 'published_profile' },
@@ -155,19 +155,19 @@ export function getPublicProfileMemoryCards(): PublicMemoryCard[] {
     {
       id: 'tfn-give-a-gift',
       slug: 'tfn-give-a-gift',
-      title: 'Give a child their first digital wallet',
-      body: 'Grandparents, aunts, uncles and friends give it as a gift: a personalized printed Vault Book with your message and picture, and US$10 for the child’s own vault in Dollars, Bitcoin or Solana. It is US$59 once, with standard shipping and tax included, in the US and Canada. You make the gift first; the child’s parent accepts it and controls the vault. It is not a bank account and is not insured.',
-      summary: 'The US$59 Tooth Fairy Network gift: a printed Vault Book plus US$10 in the child’s parent-controlled vault.',
-      tags: ['gift', 'buy', 'price', 'tooth-fairy-network', 'tooth-fairy-money', 'vault-book', 'first-wallet'],
+      title: 'Give a child their first US Dollar vault',
+      body: 'Start free ($0) on https://sathian.ai/tribe with a $5 Starter Coin Envelope ($1 Child Vault + $2 Parent Coin Tray + $2 Gift Giver Coin Tray) in 100% pure US Dollars (USDC), web-first in iMessage, WhatsApp or SMS with zero forced app download. Or give the $49 Starter Vault at https://toothfairybank.com/ ($10 Child Vault unlocked on 1st artwork, 3 × $5 Pre-Loaded Coin Envelopes, and a 6×4 Fridge Card). The parent accepts the gift and controls the vault. It is not a bank account and is not insured, with zero yield or APY claims.',
+      summary: 'Tooth Fairy Bank: free $5 Starter Coin Envelope at /tribe or the $49 Starter Vault in 100% pure US Dollars (USDC).',
+      tags: ['gift', 'buy', 'price', 'tooth-fairy-bank', 'tooth-fairy-network', 'tooth-fairy-money', 'starter-vault', 'vault-book', 'first-wallet'],
       source: { ref: TFN_GIFT_HREF, kind: 'published_page' },
-      validFrom: '2026-10-28T00:00:00.000Z',
+      validFrom: '2026-12-01T00:00:00.000Z',
       validUntil: null,
     },
     {
       id: 'learn-with-tanda',
       slug: 'learn-with-tanda',
       title: 'Learn with Tanda',
-      body: 'Learn with Tanda is the free family-learning side of Tooth Fairy Network. Children and grown-ups watch seven illustrated stories, try short lessons that make Bitcoin, Ethereum and Solana’s early design simple, and draw along with Tanda videos.',
+      body: 'Learn with Tanda is the free family-learning side of Tooth Fairy Bank. Children and grown-ups watch seven illustrated stories, try short lessons that make Bitcoin, Ethereum and Solana’s early design simple, and draw along with Tanda videos.',
       summary: 'Free illustrated stories, simple money lessons and drawing videos for families.',
       tags: ['learn', 'learn-with-tanda', 'tanda', 'stories', 'lessons', 'families', 'kids', 'draw-with-tanda'],
       source: { ref: 'https://sathian.ai/learn', kind: 'published_page' },
@@ -178,8 +178,8 @@ export function getPublicProfileMemoryCards(): PublicMemoryCard[] {
       id: 'site-agent-capabilities',
       slug: 'site-agent-capabilities',
       title: 'How Sathian’s site agent can help',
-      body: 'The site agent can explain and compare Sathian’s public projects, help you give a child their first digital wallet through Tooth Fairy Network, point families to Learn with Tanda, find Sathian’s writing, answer follow-up questions using the current conversation, and help a visitor deliberately leave Sathian a note with an optional reply address. It uses reviewed public context and gives one useful next step instead of a wall of links.',
-      summary: 'A focused guide to Sathian’s projects, the Tooth Fairy Network gift, Learn with Tanda, writing, and confirmed note workflow.',
+      body: 'The site agent can explain and compare Sathian’s public projects, help you give a child their first digital wallet through Tooth Fairy Bank, point families to Learn with Tanda, find Sathian’s writing, answer follow-up questions using the current conversation, and help a visitor deliberately leave Sathian a note with an optional reply address. It uses reviewed public context and gives one useful next step instead of a wall of links.',
+      summary: 'A focused guide to Sathian’s projects, Tooth Fairy Bank, Learn with Tanda, writing, and confirmed note workflow.',
       tags: ['site-agent', 'capabilities', 'help', 'site-guide', 'navigation', 'public-context'],
       source: { ref: 'https://sathian.ai/#featured-work', kind: 'published_page' },
       validFrom: '2026-08-13T00:00:00.000Z',

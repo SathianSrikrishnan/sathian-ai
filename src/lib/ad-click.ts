@@ -1,10 +1,12 @@
 /**
- * Carries a Google Ads click id from a sathian.ai landing to the Tooth Fairy Network
+ * Carries a Google Ads click id from a sathian.ai landing to the Tooth Fairy Bank
  * gift site, so a purchase there can be credited to the ad click. Ids only; no visitor data.
  */
 const AD_CLICK_KEYS = ['gclid', 'gbraid', 'wbraid'] as const
 const STORAGE_PREFIX = 'sathian-ad-click-'
 const GIFT_HOSTS = new Set([
+  'toothfairybank.com',
+  'www.toothfairybank.com',
   'toothfairy.money',
   'www.toothfairy.money',
   'toothfairy.network',

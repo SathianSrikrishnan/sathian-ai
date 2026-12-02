@@ -113,11 +113,11 @@ describe('requested homepage artwork correction', () => {
     expect(styles).toContain(':focus-visible')
   })
 
-  it('shows Finished Proofs on the Village page: a stack, a drifting row and a round carousel', () => {
-    const village = read('src/app/village/page.tsx')
-    for (const part of ['<ProofStack />', '<ProofRound />', 'village-real-proofs']) expect(village).toContain(part)
-    expect(village).not.toContain('<ProofRow')
-    expect(village).not.toContain('<GiftGallery')
+  it('shows Finished Proofs on the Tribe page: a stack, a drifting row and a round carousel', () => {
+    const tribe = read('src/app/tribe/page.tsx')
+    for (const part of ['<ProofStack />', '<ProofRound />', 'tribe-real-proofs']) expect(tribe).toContain(part)
+    expect(tribe).not.toContain('<ProofRow')
+    expect(tribe).not.toContain('<GiftGallery')
   })
 
   it('restores About and Links contact presentation with plain X labels', () => {

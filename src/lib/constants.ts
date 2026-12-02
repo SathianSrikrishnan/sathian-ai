@@ -12,13 +12,13 @@ export type ChatSuggestion = {
 export const CHAT_SUGGESTIONS: readonly ChatSuggestion[] = [
   {
     id: 'tooth-fairy-network',
-    label: 'Tell me about Tooth Fairy Network',
+    label: 'Tell me about Tooth Fairy Bank',
     action: 'submit_question',
-    message: 'Tell me about Tooth Fairy Network',
+    message: 'Tell me about Tooth Fairy Bank',
   },
   {
     id: 'give-gift',
-    label: 'Give a child their first wallet',
+    label: 'Give a child their first US Dollar vault',
     action: 'submit_question',
     message: 'How do I give a child their first digital wallet?',
   },
@@ -42,6 +42,8 @@ export const ALLOWED_ORIGINS = [
   'https://studio.sathian.ai',
   'https://btc.sathian.ai',
   'https://toothfairy.sathian.ai',
+  'https://toothfairybank.com',
+  'https://www.toothfairybank.com',
   'https://toothfairy.network',
   'https://www.toothfairy.network',
   ...(process.env.NODE_ENV === 'development' ? ['http://localhost:3000', 'http://localhost:3001', 'http://localhost:3002'] : []),

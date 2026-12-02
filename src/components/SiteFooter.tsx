@@ -10,6 +10,7 @@ export function SiteFooter() {
         </div>
         <nav aria-label="Footer navigation">
           <Link href="/">Home</Link>
+          <Link href="/tribe">Tribe</Link>
           <Link href="/about">About</Link>
           <Link href="/about#follow">Connect with Sathian</Link>
           <Link href="/hackathons">Hackathons</Link>

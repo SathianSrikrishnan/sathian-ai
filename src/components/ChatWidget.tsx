@@ -593,9 +593,9 @@ function ChatWidgetContent() {
     messagesContainer.scrollTop = messagesContainer.scrollHeight
   }, [messages])
 
-  // Don't render on any toothfairy pages (TFN is a separate product)
-  // Check both internal paths AND the toothfairy.network domain
-  const isTfnDomain = typeof window !== 'undefined' && (window.location.hostname === 'toothfairy.network' || window.location.hostname === 'www.toothfairy.network' || window.location.hostname === 'toothfairy.sathian.ai')
+  // Don't render on any toothfairy pages (Tooth Fairy Bank is a separate product)
+  // Check both internal paths AND the toothfairybank.com / toothfairy.network domains
+  const isTfnDomain = typeof window !== 'undefined' && (window.location.hostname === 'toothfairybank.com' || window.location.hostname === 'www.toothfairybank.com' || window.location.hostname === 'toothfairy.network' || window.location.hostname === 'www.toothfairy.network' || window.location.hostname === 'toothfairy.sathian.ai')
   if (
     pathname?.startsWith('/toothfairy') ||
     pathname?.startsWith('/tooth/') ||
@@ -708,7 +708,7 @@ function ChatWidgetContent() {
                       className="site-agent-next-action"
                        onClick={(event) => {
                          applyAdClick(event.currentTarget)
-                         if (msg.nextAction?.href.includes('toothfairy.')) {
+                         if (msg.nextAction?.href.includes('toothfairybank.com') || msg.nextAction?.href.includes('toothfairy.')) {
                            trackSiteEvent('gift_cta_clicked', { placement: 'site_agent' })
                          }
                          trackSiteEvent('agent_source_opened', {

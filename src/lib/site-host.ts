@@ -1,4 +1,6 @@
 const TOOTH_FAIRY_HOSTS = new Set([
+  'toothfairybank.com',
+  'www.toothfairybank.com',
   'toothfairy.network',
   'www.toothfairy.network',
   'toothfairy.sathian.ai',

@@ -4,8 +4,8 @@ import { useState } from 'react'
 
 import { trackSiteEvent } from '@/lib/site-analytics'
 
-// Reuses the Proof interest endpoint; source "village" and a [Village] note prefix mark these requests in the owner email.
-export function VillageForm() {
+// Reuses the Proof interest endpoint; source "tribe" and a [Tribe] note prefix mark these requests in the owner email.
+export function TribeForm() {
   const [requestId, setRequestId] = useState(() => crypto.randomUUID())
   const [status, setStatus] = useState<'idle' | 'saving' | 'done' | 'error'>('idle')
   const [message, setMessage] = useState('')
@@ -15,7 +15,7 @@ export function VillageForm() {
     const form = event.currentTarget
     const data = new FormData(form)
     const call = data.get('call') === 'on' ? `Call first: yes${data.get('call_time') ? `, best time: ${data.get('call_time')}` : ''}. ` : ''
-    const note = `[Village] ${call}${String(data.get('feedback') || '')}`.slice(0, 1500)
+    const note = `[Tribe] ${call}${String(data.get('feedback') || '')}`.slice(0, 1500)
     setStatus('saving')
     setMessage('Sending…')
     try {
@@ -31,14 +31,14 @@ export function VillageForm() {
           feedback: note,
           company: data.get('company'),
           requestId,
-          source: 'village',
+          source: 'tribe',
         }),
       })
       const result = await response.json()
       if (!response.ok || !result.receipt) throw new Error(result.error || 'That did not send. Please try again.')
       setStatus('done')
       setMessage('Thank you. I’ll be in touch soon.')
-      trackSiteEvent('village_requested', { placement: 'village_form', call_first: Boolean(call) })
+      trackSiteEvent('tribe_requested', { placement: 'tribe_form', call_first: Boolean(call) })
       form.reset()
       setRequestId(crypto.randomUUID())
     } catch (error) {
@@ -84,9 +84,9 @@ export function VillageForm() {
         <input type="checkbox" name="updates" /> Send me updates as I build.
       </label>
       <input name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" className="first20-form__trap" />
-      <button type="submit" disabled={status === 'saving'}>Ask for a free gift</button>
+      <button type="submit" disabled={status === 'saving'}>Claim your free $5 envelope</button>
       <small role="status">{message}</small>
-      <small className="first20-form__wide">I use your email or phone to arrange your gift, and send updates if you choose them; read the <a href="/privacy">privacy policy</a>.</small>
+      <small className="first20-form__wide">I use your email or phone to send your free $5 Starter Coin Envelope, and send updates if you choose them; read the <a href="/privacy">privacy policy</a>.</small>
     </form>
   )
 }

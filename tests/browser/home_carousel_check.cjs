@@ -12,7 +12,7 @@ const proof = path.resolve(process.env.BROWSER_PROOF_DIR || path.join(os.tmpdir(
 const interval = 1_000
 const selector = '[role="region"][aria-roledescription="carousel"]'
 const cases = [
-  { key: 'hero', label: "A child's village" },
+  { key: 'hero', label: "A child's tribe" },
   { key: 'where', label: 'Where to begin' },
   { key: 'when', label: 'When to start' },
   { key: 'why', label: 'Why it matters' },
@@ -165,7 +165,7 @@ async function setup(browser, viewport, reducedMotion = 'no-preference', slowNet
   const response = await page.goto(`${base}/`, { waitUntil: 'domcontentloaded' })
   assert(response && response.ok(), `Homepage response: ${response?.status()}`)
   await eventually(async () => await page.locator(selector).count() === 4, 'One hero and three mini carousels')
-  assert.equal(await page.locator('.village-home-hero img').count(), 1, 'One hero image')
+  assert.equal(await page.locator('.tribe-home-hero img').count(), 1, 'One hero image')
   assert.equal(await page.locator('.founder-quick-questions').locator(selector).count(), 3, 'Three question mini carousels')
   const hero = region(page, cases[0])
   await hero.getByRole('button', { name: reducedMotion === 'reduce'

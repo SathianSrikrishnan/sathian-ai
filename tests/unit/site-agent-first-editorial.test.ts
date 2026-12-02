@@ -24,7 +24,7 @@ describe('site-agent-first editorial pass', () => {
   })
 
   it('uses Sathian\'s approved minimal homepage language', () => {
-    expect(home).toContain('Bring the Tooth Fairy to Your Child’s Village')
+    expect(home).toContain('Bring the Tooth Fairy to Your Child’s Tribe')
     expect(home).not.toContain("Welcome to Sathian's Digital Workshop")
     expect(home).not.toContain('Ask the site agent about what I am building and writing, or leave me a note.')
     expect(widget).not.toContain('PUBLIC CONTEXT / PRIVATE INTAKE')
@@ -62,7 +62,7 @@ describe('site-agent-first editorial pass', () => {
     expect(nav).not.toContain("{ label: 'Email'")
     expect(agentIndex).toContain('FOR AGENTS / PUBLIC CONTEXT')
     expect(agentIndex).toContain('Public build record')
-    expect(agentIndex).toContain('Tooth Fairy Network')
+    expect(agentIndex).toContain('Tooth Fairy Bank')
     expect(agentIndex).toContain('/hackathons')
   })
 

@@ -19,9 +19,13 @@ export async function notifyProofInterest(receipt: string): Promise<void> {
         method: 'POST',
         headers: { authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json', 'Idempotency-Key': `proof-interest-${receipt}` },
         body: JSON.stringify({
-          from: 'Tooth Fairy Network <noreply@toothfairy.network>',
+          from: 'Tooth Fairy Bank <noreply@toothfairy.network>',
           to: [RECIPIENT],
-          subject: row.feedback?.startsWith('[Village]') ? 'New Village request' : 'PROOF — new founding-family interest',
+          subject: row.feedback?.startsWith('[Tribe]')
+            ? 'New Tribe request'
+            : row.feedback?.startsWith('[Village]')
+              ? 'New Village request'
+              : 'PROOF — new founding-family interest',
           text: `A new PROOF registration is saved.\n\nName: ${row.adult_name}\nContact: ${row.contact}\nFeedback: ${row.feedback || '(none)'}\n\nReceipt: ${receipt}\nReview: https://supabase.com/dashboard/project/tvujxgdwgvrunjvhseey/editor\n\nThe child’s age is kept in the private database, not included in this email.`,
         }),
         signal: AbortSignal.timeout(8000),

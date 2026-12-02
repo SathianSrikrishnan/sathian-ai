@@ -106,8 +106,12 @@ export async function middleware(request: NextRequest) {
     return rewriteWithCookies(new URL(dest, request.url))
   }
 
-  // --- Domain routing: toothfairy.network → /toothfairy/* ---
-  const isTfnDomain = hostname === 'toothfairy.network' || hostname === 'www.toothfairy.network'
+  // --- Domain routing: toothfairybank.com & toothfairy.network → /toothfairy/* ---
+  const isTfnDomain =
+    hostname === 'toothfairybank.com' ||
+    hostname === 'www.toothfairybank.com' ||
+    hostname === 'toothfairy.network' ||
+    hostname === 'www.toothfairy.network'
   if (isTfnDomain) {
     if (pathname.match(/\.\w+$/)) return NextResponse.next()
     if (pathname.startsWith('/api/')) return NextResponse.next() // API routes pass through

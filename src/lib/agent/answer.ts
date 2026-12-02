@@ -232,9 +232,9 @@ function preferredModelAction(message: string, cards: PublicMemoryCard[]): {
       label: 'Open the Solana guide',
     },
     {
-      matches: /\b(tooth fairy network|toothlight|tfn)\b/i.test(message),
+      matches: /\b(tooth fairy bank|tooth fairy network|toothlight|tfn)\b/i.test(message),
       cardId: 'project-tooth-fairy-network',
-      label: 'Visit Tooth Fairy Network',
+      label: 'Visit Tooth Fairy Bank',
     },
     {
       matches: /\b(writing|writings|articles|essays|fatherhood|publishes|published)\b/i.test(message)
@@ -245,7 +245,7 @@ function preferredModelAction(message: string, cards: PublicMemoryCard[]): {
     {
       matches: /\b(crypto|cryptocurrency|web3|smart contract|transfer of value)\b/i.test(message),
       cardId: 'project-tooth-fairy-network',
-      label: 'Visit Tooth Fairy Network',
+      label: 'Visit Tooth Fairy Bank',
     },
   ]
   const match = rules.find((rule) => rule.matches)
@@ -263,14 +263,14 @@ function contextualComparisonAnswer(
     return null
   }
   const priorContext = history.map((turn) => turn.content).join(' ')
-  if (!/\b(tooth fairy network|toothlight|tfn)\b/i.test(priorContext)) return null
+  if (!/\b(tooth fairy bank|tooth fairy network|toothlight|tfn)\b/i.test(priorContext)) return null
 
   const tfn = cards.find((card) => card.id === 'project-tooth-fairy-network')
   const solana = cards.find((card) => card.id === 'project-solana-ecosystem-observatory')
   if (!tfn || !solana) return null
 
   return {
-    answer: 'Tooth Fairy Network is the consumer product: a child’s first digital wallet and a personalized Vault Book, given by family and controlled by the parent. Solana is one of the public networks underneath it: a shared ledger where anyone can check the vault. The Solana Ecosystem Observatory is the plain-English guide to that network. In short, Tooth Fairy Network is the product being built for families; Solana is the infrastructure underneath it. Private child content stays off-chain by default.',
+    answer: 'Tooth Fairy Bank is the consumer product: a child’s first pure US Dollar (USDC) vault and Starter Coin Envelopes, led by their parent and funded by their tribe. Solana is one of the public networks underneath it: a shared ledger where anyone can check the vault. The Solana Ecosystem Observatory is the plain-English guide to that network. In short, Tooth Fairy Bank is the product being built for families; Solana is the infrastructure underneath it. Private child content stays off-chain by default.',
     sources: [tfn.source.ref, solana.source.ref],
     nextAction: {
       label: 'Open the Solana guide',

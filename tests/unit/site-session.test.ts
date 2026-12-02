@@ -12,16 +12,16 @@ function setup() {
 }
 it('finishes the receipt response while preserving the exact session event contract', async () => {
   const { fetch, arrayBuffer } = setup()
-  const sessionId = ensureAgentSession('/village')
+  const sessionId = ensureAgentSession('/tribe')
   await vi.waitFor(() => expect(arrayBuffer).toHaveBeenCalledOnce())
   expect(fetch).toHaveBeenCalledWith('/api/agent/event', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
-    body: JSON.stringify({ event: 'site_session_started', sessionId, page: '/village', source: 'site' }),
+    body: JSON.stringify({ event: 'site_session_started', sessionId, page: '/tribe', source: 'site' }),
   })
 })
 it('reuses the same session without sending a second event', async () => {
   const { fetch, arrayBuffer } = setup()
-  expect(ensureAgentSession('/')).toBe(ensureAgentSession('/village'))
+  expect(ensureAgentSession('/')).toBe(ensureAgentSession('/tribe'))
   await vi.waitFor(() => expect(arrayBuffer).toHaveBeenCalledOnce())
   expect(fetch).toHaveBeenCalledOnce()
 })

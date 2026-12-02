@@ -18,7 +18,7 @@ export function TrackedLink({
   children,
 }: {
   href: string
-  event: 'gift_cta_clicked' | 'proof_opened' | 'learn_opened' | 'writing_opened'
+  event: 'gift_cta_clicked' | 'proof_opened' | 'learn_opened' | 'writing_opened' | 'tribe_opened'
   placement: string
   className?: string
   children: ReactNode

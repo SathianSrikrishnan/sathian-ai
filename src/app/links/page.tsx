@@ -25,7 +25,8 @@ export const metadata: Metadata = {
 
 const workLinks = [
   { label: 'Farcaster setup', note: 'My server, setup and short explanations', href: '/farcaster' },
-  { label: 'Tooth Fairy Network', note: 'The live product', href: 'https://toothfairy.network' },
+  { label: 'Tooth Fairy Bank', note: 'The live product', href: 'https://toothfairybank.com' },
+  { label: 'Tribe ($5 Starter Envelope)', note: 'Free $5 Starter Coin Envelope', href: '/tribe' },
   { label: 'Writing', note: 'Essays and field notes', href: '/writings' },
   { label: 'For agents', note: 'Public context and build record', href: '/agents' },
 ]
@@ -60,11 +61,11 @@ export default function LinksPage() {
         </section>
 
         <section aria-labelledby="tfn-links">
-          <h2 id="tfn-links">Tooth Fairy Network</h2>
+          <h2 id="tfn-links">Tooth Fairy Bank</h2>
           <div className="workshop-links-grid">
             {toothFairySocialLinks.map((link) => (
               <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
-                <span>{link.label}</span><span>TFN channel ↗</span>
+                <span>{link.label}</span><span>Tooth Fairy Bank channel ↗</span>
               </a>
             ))}
           </div>
