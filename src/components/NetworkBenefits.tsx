@@ -1,7 +1,7 @@
 const BENEFITS = [
   { kind: 'proof', text: 'Free $5 Starter Coin Envelope' },
   { kind: 'note', text: 'iMessage, WhatsApp or SMS' },
-  { kind: 'wallet', text: '100% pure US Dollars (USDC)' },
+  { kind: 'wallet', text: '100% real US Dollars ($0/mo)' },
   { kind: 'parent', text: 'The parent holds the key' },
 ] as const
 

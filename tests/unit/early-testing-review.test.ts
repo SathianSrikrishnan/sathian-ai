@@ -25,8 +25,8 @@ describe('public Proof review without inactive intake', () => {
  })
  it('retains the offer, parent control and future fee scope in appropriate FAQs', async () => {
   const html=await (await GET()).text()
-  expect(html).toContain('US$59')
-  expect(html).toContain('US$10 starting digital-asset deposit')
+  expect(html).toContain('US$49')
+  expect(html).toContain('US$10 Child Vault')
   expect(html).toContain('subject to the published access and settlement terms')
   expect(html).toContain('Future tools or network activity may have separate terms or fees')
  })

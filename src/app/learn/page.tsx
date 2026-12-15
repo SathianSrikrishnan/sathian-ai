@@ -48,10 +48,10 @@ export default function LearningBoard() {
     <PlanetShelf />
 
 
-    <aside className="learn-adult-invitation" aria-label="Gift invitation for adults"><div><a className="learn-proof-hub" href="https://proof.sathian.ai">Explore PROOF</a></div><a className="learn-button learn-gift-invitation" href="https://toothfairybank.com/give/start">Create a gift</a></aside>
+    <aside className="learn-adult-invitation" aria-label="Gift invitation for adults"><div><a className="learn-proof-hub" href="https://proof.sathian.ai">Explore PROOF</a></div><a className="learn-button learn-gift-invitation" href="https://toothfairybank.com/proof-of-growth/buy-coins?pack=pack_49">Start a $49 Vault</a></aside>
 
 
-    <footer className="learn-footer"><a href="https://sathian.ai/about">About Sathian</a><a href="https://toothfairybank.com/#home-faq">Product questions</a><a href="https://sathian.ai/privacy">Privacy</a><a href="https://proof.sathian.ai/?from=learn#ask-a-question">Ask a question</a></footer>
+    <footer className="learn-footer"><a href="https://sathian.ai/about">About Sathian</a><a href="https://toothfairybank.com/#faq">Product questions</a><a href="https://sathian.ai/privacy">Privacy</a><a href="https://proof.sathian.ai/?from=learn#ask-a-question">Ask a question</a></footer>
 
   </main>
 

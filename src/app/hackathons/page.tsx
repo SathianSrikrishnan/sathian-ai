@@ -25,7 +25,7 @@ const links = {
   toothFairyNetwork: {
     story: '/writings/the-gap-between-weeks',
     github: 'https://github.com/SathianSrikrishnan/toothfairy-network',
-    product: 'https://toothfairy.network',
+    product: 'https://toothfairybank.com',
   },
   clinicalGuard: {
     project: '/projects/clinicalguard',

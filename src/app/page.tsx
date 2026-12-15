@@ -8,7 +8,7 @@ export const revalidate = 60
 // Static prerender resolves the layout's relative './' canonical to /index.
 export const metadata: Metadata = {
   title: { absolute: "Sathian Srikrishnan | Tooth Fairy Bank" },
-  description: "A dad and builder in Toronto. Explore Tooth Fairy Bank: a child's pure US Dollar (USDC) vault and Starter Coin Envelopes, led by their parent. Plus stories, lessons and writing.",
+  description: "A dad and builder in Toronto. Explore Tooth Fairy Bank: a child's real US Dollar savings vault and Starter Coin Envelopes, led by their parent. Plus stories, lessons and writing.",
   alternates: { canonical: '/' },
   openGraph: { title: "Sathian Srikrishnan | Tooth Fairy Bank", description: "A pure US Dollar vault and Starter Coin Envelopes. Parents choose their child’s tribe and hold the key.", url: 'https://sathian.ai', images: ['/village/network-oct31/01-network-circle.webp'] },
   twitter: { card: 'summary_large_image', title: "Sathian Srikrishnan | Tooth Fairy Bank", images: ['/village/network-oct31/01-network-circle.webp'] },

@@ -14,7 +14,7 @@ const GIFT_HREF = 'https://toothfairybank.com/?utm_source=sathian.ai&utm_medium=
 export const metadata: Metadata = {
   title: { absolute: 'About Sathian Srikrishnan | Founder, Tooth Fairy Bank' },
   description:
-    'Sathian Srikrishnan is a founder and dad in Toronto building Tooth Fairy Bank: a child’s first pure US Dollar (USDC) vault and Starter Coin Envelopes, given by the people who love them.',
+    'Sathian Srikrishnan is a founder and dad in Toronto building Tooth Fairy Bank: a child’s real US Dollar Age-13 savings vault and family Coin Envelopes, given by the people who love them.',
   alternates: { canonical: '/about' },
   openGraph: {
     title: 'About Sathian Srikrishnan',
@@ -83,11 +83,12 @@ export default function AboutPage() {
             <h1>Hi, I&apos;m Sathian.</h1>
             <p className="about-lead">
               I build the things I want for my own children, and make them good enough
-              for every family. Right now that&apos;s a first wallet for kids.
+              for every family. Right now that&apos;s Tooth Fairy Bank, a real US Dollar
+              savings vault for kids.
             </p>
             <div className="about-actions">
               <TrackedLink href={GIFT_HREF} event="gift_cta_clicked" placement="about_hero" className="about-button about-button--primary">
-                Give a child their first wallet
+                Give a Starter Vault · $49
               </TrackedLink>
               <TrackedLink href={PROOF.href} event="proof_opened" placement="about_hero" className="about-button">
                 Watch Proof
@@ -113,9 +114,9 @@ export default function AboutPage() {
             <div className="minimal-project-copy">
               <h3>Tooth Fairy Bank</h3>
               <p>
-                A child&apos;s first pure US Dollar (USDC) vault and Starter Coin Envelopes, led by
+                A child&apos;s Age-13 savings vault in real US Dollars ($0 monthly fees), led by
                 their parent and funded by their tribe. Start free with a $5 Starter Coin Envelope
-                or give the $49 Starter Vault with a 6×4 Fridge Card.
+                or give the $49 Starter Vault with three $5 family Coin Envelopes and a free 6×4 Fridge Card.
               </p>
               <TrackedLink href="/tribe" event="tribe_opened" placement="about_tfn" className="minimal-text-link">
                 Claim your free $5 envelope

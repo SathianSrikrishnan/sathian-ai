@@ -43,7 +43,7 @@ export function EarlyTesterSignup({ sourceSite, enabled = false }: { sourceSite:
       <p id={`${id}-terms`} className={styles.notice}>{EARLY_TESTING.terms}</p>
       <button type="submit" className={styles.submit} disabled={!enabled || busy}>{busy ? 'Saving.' : EARLY_TESTING.button}</button>
       <p role="status" aria-live="polite" className={styles.status}>{note}</p>
-      <p><a href="https://toothfairy.network/privacy">Privacy</a></p>
+      <p><a href="https://toothfairybank.com/privacy">Privacy</a></p>
     </form>
   </section>
 }

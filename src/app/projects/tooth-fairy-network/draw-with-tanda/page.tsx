@@ -11,10 +11,10 @@ import {
 import { toothFairySocialLinks } from '@/lib/social-links'
 
 export const metadata: Metadata = {
-  title: 'Draw with Tanda | Tooth Fairy Network',
+  title: 'Draw with Tanda | Tooth Fairy Bank',
   description: 'Draw and colour with Tanda in narrated parent-child activities. Meet Arlo the Axolotl, Fiona the Fox, and more.',
   openGraph: {
-    title: 'Draw with Tanda | Tooth Fairy Network',
+    title: 'Draw with Tanda | Tooth Fairy Bank',
     description: 'Draw together, one little line at a time.',
     images: [LATEST_RELEASE.image],
   },
@@ -49,20 +49,20 @@ export default function DrawWithTandaPage() {
           <div className="minimal-channel-hero__identity">
             <Image
               src="/projects/tooth-fairy-network/tanda-profile.png"
-              alt="Tanda, the Tooth Fairy Network guide"
+              alt="Tanda, the Tooth Fairy Bank guide"
               width={72}
               height={72}
               priority
             />
-            <p className="minimal-kicker">TOOTH FAIRY NETWORK / FAMILY DRAWING CHANNEL</p>
+            <p className="minimal-kicker">TOOTH FAIRY BANK / FAMILY DRAWING CHANNEL</p>
           </div>
           <h1>Draw with Tanda.</h1>
           <p>
             Pick an animal, learn the strange thing about its teeth, and draw it together. The finished picture becomes part of the family story.
           </p>
           <div className="minimal-channel-hero__actions">
-            <a href="https://toothfairy.network/draw" target="_blank" rel="noopener noreferrer" className="minimal-button-link">
-              Open the TFN activity hub
+            <a href="https://toothfairybank.com/draw" target="_blank" rel="noopener noreferrer" className="minimal-button-link">
+              Open the Tooth Fairy Bank drawing hub
             </a>
             <a href="https://www.youtube.com/@ToothFairy-Network" target="_blank" rel="noopener noreferrer" className="minimal-text-link">
               Visit the YouTube channel
@@ -90,10 +90,10 @@ export default function DrawWithTandaPage() {
 
         <section className="minimal-channel-about minimal-container" aria-labelledby="channel-purpose">
           <p className="minimal-kicker">WHY IT BELONGS HERE</p>
-          <h2 id="channel-purpose">A doorway into Tooth Fairy Network.</h2>
+          <h2 id="channel-purpose">A doorway into Tooth Fairy Bank.</h2>
           <div>
             <p>
-              Draw with Tanda turns a passive video into something a child made with a parent. It introduces the Tooth Fairy Network world through play before asking a family to preserve anything.
+              Draw with Tanda turns a passive video into something a child made with a parent. It introduces the Tooth Fairy Bank world through play before asking a family to preserve anything.
             </p>
             <p>
               New episodes can be published by updating one release record. The homepage, this channel page, search metadata, and Sathian&apos;s site agent all read from that same public record.
@@ -104,9 +104,9 @@ export default function DrawWithTandaPage() {
         <section className="minimal-channel-social minimal-container" aria-labelledby="official-tfn-channels">
           <div>
             <p className="minimal-kicker">FOLLOW THE BUILD</p>
-            <h2 id="official-tfn-channels">Official Tooth Fairy Network channels</h2>
+            <h2 id="official-tfn-channels">Official Tooth Fairy Bank channels</h2>
           </div>
-          <nav className="minimal-tfn-socials" aria-label="Official Tooth Fairy Network channels">
+          <nav className="minimal-tfn-socials" aria-label="Official Tooth Fairy Bank channels">
             {toothFairySocialLinks.map((link) => (
               <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
                 {link.label}
@@ -136,7 +136,7 @@ function Episode({ episode }: { episode: SiteRelease }) {
             <a href={episode.youtubeHref!} target="_blank" rel="noopener noreferrer" className="minimal-text-link">
               Watch on YouTube
             </a>
-            {episode.activityHref !== null && <a href={episode.activityHref ?? `https://toothfairy.network/draw/${episode.activitySlug}`} target="_blank" rel="noopener noreferrer" className="minimal-text-link">
+            {episode.activityHref !== null && <a href={episode.activityHref ?? `https://toothfairybank.com/draw/${episode.activitySlug}`} target="_blank" rel="noopener noreferrer" className="minimal-text-link">
               Open the drawing activity
             </a>}
           </div>

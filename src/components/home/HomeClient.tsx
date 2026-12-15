@@ -81,7 +81,7 @@ export function HomeClient({ writings }: HomeClientProps) {
               <TrackedLink href="/tribe" event="tribe_opened" properties={{ placement: 'homepage_hero' }} className="about-button about-button--primary">Claim your free $5 envelope</TrackedLink>
               <Link href="/about" prefetch={false} className="about-button">Meet Sathian</Link>
             </div>
-            <p className="first20-note">Start free ($0) with a $5 Starter Coin Envelope ($1 Child Vault + $2 Parent + $2 Giver) in 100% pure US Dollars — works in iMessage, WhatsApp or SMS.</p>
+            <p className="first20-note">Start free ($0) with a $5 Starter Coin Envelope ($1 Child Vault + $2 Parent + $2 Giver) in real US Dollars - works in iMessage, WhatsApp or SMS.</p>
           </div>
           <HomeHeroCarousel />
         </header>

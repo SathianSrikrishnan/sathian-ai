@@ -59,8 +59,8 @@ export const articles: Article[] = [
     ],
     sectionTints: ['#D4A017', '#F59E0B', '#EF4444', '#22C55E', '#F7931A', '#06B6D4', '#D4A017'],
     cta: {
-      label: 'Give a child their first wallet',
-      href: 'https://toothfairy.network/?utm_source=sathian.ai&utm_medium=referral&utm_campaign=gold-essay',
+      label: 'Give a Starter Vault · $49',
+      href: 'https://toothfairybank.com/?utm_source=sathian.ai&utm_medium=referral&utm_campaign=gold-essay',
       secondary: { label: 'Watch Proof: why I build this', href: 'https://proof.sathian.ai/?utm_source=sathian.ai&utm_medium=referral&utm_campaign=gold-essay' },
     },
     media: [
@@ -300,7 +300,7 @@ Technology can prove ownership in seconds. Community still has to be earned slow
         color: '#65D4D0',
         link: 'https://sathiansrikrishnan.github.io/solana-ecosystem-dashboard/',
       },
-      { text: 'Tooth Fairy Network', color: '#C89A43', link: 'https://toothfairy.network' },
+      { text: 'Tooth Fairy Bank', color: '#C89A43', link: 'https://toothfairybank.com' },
     ],
     hiddenSignal: 'Knowledge and prosperity are most useful when neither is allowed to excuse the absence of the other.',
     body: `“Why does Saraswati carry music?” one of my seven-year-old daughters asked me.

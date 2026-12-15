@@ -14,7 +14,7 @@ export const personalSocialLinks = [
 export const toothFairySocialLinks = [
   { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/company/133427105/' },
   { label: 'Facebook', icon: null, href: 'https://www.facebook.com/profile.php?id=61591638105193' },
-  { label: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/toothfairynetwork/' },
+  { label: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/toothfairybank/' },
   { label: 'X', icon: 'x', href: 'https://x.com/toothfairy_net' },
   { label: 'YouTube', icon: 'youtube', href: 'https://www.youtube.com/@ToothFairy-Network' },
 ] as const

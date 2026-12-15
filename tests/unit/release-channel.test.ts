@@ -56,7 +56,7 @@ describe('durable release channel', () => {
   it('preserves the approved TFN brand and complete social-link contract on the channel page', () => {
     expect(drawChannel).toContain('/projects/tooth-fairy-network/tanda-profile.png')
     expect(drawChannel).toContain('toothFairySocialLinks.map')
-    expect(drawChannel).toContain('Official Tooth Fairy Network channels')
+    expect(drawChannel).toContain('Official Tooth Fairy Bank channels')
   })
 
   it('gives ClinicalGuard a durable evidence page and links the archive to it', () => {
