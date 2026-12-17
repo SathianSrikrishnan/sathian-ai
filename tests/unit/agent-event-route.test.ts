@@ -71,6 +71,22 @@ describe('public agent funnel event route', () => {
     expect(recordEvent).not.toHaveBeenCalled()
   })
 
+  it('rejects scanner and non-page paths like sitemap.rss and wp-login.php', async () => {
+    const recordEvent = vi.fn(async () => undefined)
+    const handler = createAgentEventHandler({ recordEvent })
+
+    for (const page of ['/sitemap.rss', '/fr/sitemap_index.xml', '/wp-login.php', '/.env']) {
+      const response = await handler(request({
+        event: 'site_session_started',
+        sessionId: crypto.randomUUID(),
+        page,
+        source: 'site',
+      }))
+      expect(response.status).toBe(400)
+    }
+    expect(recordEvent).not.toHaveBeenCalled()
+  })
+
   it('fails closed when the event limiter is unavailable or exhausted', async () => {
     const recordEvent = vi.fn(async () => undefined)
     const handler = createAgentEventHandler({

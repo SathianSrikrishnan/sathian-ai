@@ -12,10 +12,30 @@ export interface DailyReportMetrics {
   modelErrors: number
 }
 
+export interface TrafficSourceEntry {
+  sourceMedium: string
+  engagedSessions: number
+  sessions: number
+}
+
+export interface TrafficLocationEntry {
+  label: string
+  engagedSessions: number
+  sessions: number
+}
+
+export interface TrafficPageEntry {
+  path: string
+  engagedSessions: number
+  sessions: number
+  avgEngagedSeconds: number
+}
+
 export interface WebsiteTrafficMetrics {
   last7Users: number
   last7Sessions: number
   last7EngagedSessions: number
+  last7AvgEngagedSeconds: number
   previous7Users: number
   previous7Sessions: number
   last28Users: number
@@ -25,6 +45,9 @@ export interface WebsiteTrafficMetrics {
   leadingSourceSessions: number
   leadingLandingPage: string | null
   leadingLandingPageSessions: number
+  topSources: TrafficSourceEntry[]
+  topLocations: TrafficLocationEntry[]
+  topPages: TrafficPageEntry[]
 }
 
 interface DailyReportDependencies {
@@ -67,6 +90,41 @@ function periodChange(current: number, previous: number): string {
   return `${change >= 0 ? '+' : ''}${change}%`
 }
 
+function formatDuration(seconds: number): string {
+  const safe = Math.max(0, Math.round(seconds))
+  if (safe < 60) return `${safe}s`
+  const mins = Math.floor(safe / 60)
+  const rem = safe % 60
+  return rem > 0 ? `${mins}m ${rem}s` : `${mins}m`
+}
+
+function buildSourcesLines(traffic: WebsiteTrafficMetrics): string[] {
+  if (traffic.topSources.length === 0) {
+    return ['• No engaged referrals yet']
+  }
+  return traffic.topSources.map((entry) => (
+    `• ${escapeHtml(entry.sourceMedium)} · ${entry.engagedSessions} engaged (${entry.sessions} total)`
+  ))
+}
+
+function buildLocationLines(traffic: WebsiteTrafficMetrics): string[] {
+  if (traffic.topLocations.length === 0) {
+    return ['• No engaged locations yet']
+  }
+  return traffic.topLocations.map((entry) => (
+    `• ${escapeHtml(entry.label)} · ${entry.engagedSessions} engaged`
+  ))
+}
+
+function buildPageLines(traffic: WebsiteTrafficMetrics): string[] {
+  if (traffic.topPages.length === 0) {
+    return ['• No engaged page reads yet']
+  }
+  return traffic.topPages.map((entry) => (
+    `• ${escapeHtml(entry.path)} · ${entry.engagedSessions} engaged · ${formatDuration(entry.avgEngagedSeconds)} avg`
+  ))
+}
+
 export function buildDailyReportMessage(
   metrics: DailyReportMetrics,
   windowEndsAt: Date,
@@ -74,37 +132,40 @@ export function buildDailyReportMessage(
 ): TelegramIntakeMessage {
   const parts = torontoParts(windowEndsAt)
   const dateLabel = `${parts.year}-${parts.month}-${parts.day}`
+  const healthSummary = [
+    `delivered ${metrics.telegramDelivered}`,
+    `backlog ${metrics.deliveryBacklog}`,
+    `errors ${metrics.modelErrors}`,
+    ...(metrics.telegramDeadLetters > 0 ? [`dead letters ${metrics.telegramDeadLetters}`] : []),
+  ].join(' · ')
+
   return {
     text: [
-      '<b>Sathian.ai daily front-door report</b>',
-      `${dateLabel} · rolling 24 hours`,
+      '<b>Sathian.ai daily pulse</b>',
+      `${dateLabel} · last 24h (CI smoke tests excluded)`,
       '',
-      `<b>Site sessions:</b> ${metrics.siteSessions}`,
-      `<b>Widget views:</b> ${metrics.widgetViews}`,
-      `<b>Agent turns:</b> ${metrics.completedTurns}`,
-      `<b>Intakes:</b> ${metrics.intakes}`,
-      `<b>Reply-enabled:</b> ${metrics.replyEnabledIntakes}`,
+      '<b>Front door (24h)</b>',
+      `<b>Site sessions:</b> ${metrics.siteSessions} · <b>Chat opens:</b> ${metrics.widgetViews} · <b>Human turns:</b> ${metrics.completedTurns}`,
+      `<b>Notes left:</b> ${metrics.intakes} (reply-enabled: ${metrics.replyEnabledIntakes})`,
+      `<b>System health:</b> ${healthSummary}`,
       '',
-      `<b>Telegram delivered:</b> ${metrics.telegramDelivered}`,
-      `<b>Telegram dead letters:</b> ${metrics.telegramDeadLetters}`,
-      `<b>Delivery backlog:</b> ${metrics.deliveryBacklog}`,
-      `<b>Model errors:</b> ${metrics.modelErrors}`,
-      '',
-      '<b>Website reach</b>',
+      '<b>Visitor intelligence (7 complete days · GA4)</b>',
       ...(websiteTraffic ? [
-        '<i>Google Analytics · complete through two days ago</i>',
-        `<b>7 complete days:</b> ${websiteTraffic.last7Users} GA4 active users · ${websiteTraffic.last7Sessions} sessions`,
-        `<b>Engaged sessions:</b> ${websiteTraffic.last7EngagedSessions} (${percentage(websiteTraffic.last7EngagedSessions, websiteTraffic.last7Sessions)})`,
-        `<b>vs prior 7 days:</b> active users ${periodChange(websiteTraffic.last7Users, websiteTraffic.previous7Users)} · sessions ${periodChange(websiteTraffic.last7Sessions, websiteTraffic.previous7Sessions)}`,
-        `<b>28 complete days:</b> ${websiteTraffic.last28Users} GA4 active users · ${websiteTraffic.last28Sessions} sessions`,
-        `<b>Notes sent:</b> ${websiteTraffic.last7AgentNotes}`,
-        `<b>Top named source:</b> ${escapeHtml(websiteTraffic.leadingSourceMedium ?? 'not enough data')} · ${websiteTraffic.leadingSourceSessions} sessions`,
-        `<b>Top landing page:</b> ${escapeHtml(websiteTraffic.leadingLandingPage ?? 'not enough data')} · ${websiteTraffic.leadingLandingPageSessions} sessions`,
-        `<b>Production hostname:</b> sathian.ai only`,
-        `<b>Internal/test traffic:</b> GA4 filter status not verified`,
-        '<i>Known bots are filtered by GA4 when recognized; active users are estimates, not verified people.</i>',
+        `<b>Engaged visits:</b> ${websiteTraffic.last7EngagedSessions} / ${websiteTraffic.last7Sessions} (${percentage(websiteTraffic.last7EngagedSessions, websiteTraffic.last7Sessions)}) · <b>Avg read:</b> ${formatDuration(websiteTraffic.last7AvgEngagedSeconds)}`,
+        `<b>Active users:</b> ${websiteTraffic.last7Users} (${periodChange(websiteTraffic.last7Users, websiteTraffic.previous7Users)} vs prior 7d) · <b>28d:</b> ${websiteTraffic.last28Users} users · <b>Notes:</b> ${websiteTraffic.last7AgentNotes}`,
+        '',
+        '<b>Where real visitors came from</b>',
+        ...buildSourcesLines(websiteTraffic),
+        '',
+        '<b>Top locations (engaged)</b>',
+        ...buildLocationLines(websiteTraffic),
+        '',
+        '<b>Pages actually read</b>',
+        ...buildPageLines(websiteTraffic),
+        '',
+        '<i>Hostname: sathian.ai · Use PostHog for session replays.</i>',
       ] : [
-        '<b>Website reach:</b> temporarily unavailable',
+        '<b>Visitor intelligence:</b> temporarily unavailable',
       ]),
     ].join('\n'),
     parseMode: 'HTML',

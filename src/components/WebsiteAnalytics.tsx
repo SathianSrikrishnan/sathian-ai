@@ -2,6 +2,7 @@
 
 import { rememberAdClick } from '@/lib/ad-click'
 import { isLearningPath } from '@/lib/learn/route-policy'
+import { schedulePostHog } from '@/lib/posthog-client'
 
 import { Analytics } from '@vercel/analytics/react'
 import Script from 'next/script'
@@ -21,6 +22,10 @@ function WebsiteAnalyticsContent() {
   useEffect(() => {
     rememberAdClick(window.location.search)
   }, [])
+
+  useEffect(() => {
+    return schedulePostHog(pathname)
+  }, [pathname])
 
   useEffect(() => {
     if (!measurementId || typeof window.gtag !== 'function') return

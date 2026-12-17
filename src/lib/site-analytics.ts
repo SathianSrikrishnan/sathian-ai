@@ -1,6 +1,7 @@
 'use client'
 
 import { track } from '@vercel/analytics'
+import { capturePostHogEvent } from '@/lib/posthog-client'
 
 type SiteEventValue = string | number | boolean | null | undefined
 type SiteEventProperties = Record<string, SiteEventValue>
@@ -12,7 +13,7 @@ declare global {
   }
 }
 /**
- * Sends one privacy-safe event to both analytics destinations.
+ * Sends one privacy-safe event to all configured analytics destinations.
  * Callers must use labels and counts only; never include chat text, email,
  * filenames, or other visitor-provided content.
  */
@@ -21,6 +22,7 @@ export function trackSiteEvent(
   properties: SiteEventProperties = {},
 ) {
   track(eventName, properties)
+  capturePostHogEvent(eventName, properties)
 
   if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
     window.gtag('event', eventName, properties)

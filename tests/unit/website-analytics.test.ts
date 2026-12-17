@@ -23,10 +23,17 @@ describe('website analytics foundation', () => {
     expect(analytics).toMatch(/<Analytics\s*\/>/)
   })
 
-  it('forwards privacy-safe site events to both Vercel Analytics and GA4', () => {
+  it('forwards privacy-safe site events to Vercel Analytics, GA4, and PostHog', () => {
     const helper = source('src/lib/site-analytics.ts')
+    const posthogClient = source('src/lib/posthog-client.ts')
+    const nextConfig = source('next.config.js')
     expect(helper).toContain("import { track } from '@vercel/analytics'")
     expect(helper).toContain('track(eventName, properties)')
+    expect(helper).toContain('capturePostHogEvent(eventName, properties)')
     expect(helper).toContain("window.gtag('event', eventName, properties)")
+    expect(posthogClient).toContain('NEXT_PUBLIC_POSTHOG_KEY')
+    expect(posthogClient).toContain('isLearningPath(pathname)')
+    expect(posthogClient).toContain('data-not-found="true"')
+    expect(nextConfig).toContain("source: '/ingest/:path*'")
   })
 })

@@ -19,7 +19,8 @@ export function DeferredChatWidget() {
   const [eligible, setEligible] = useState(false)
   const [homeTarget, setHomeTarget] = useState<HTMLElement | null>(null)
   useEffect(() => {
-    const allowed = !isLearningPath(pathname) && !isToothFairyHost(window.location.hostname)
+    const isNotFound = Boolean(document.querySelector('[data-not-found="true"]'))
+    const allowed = !isNotFound && !isLearningPath(pathname) && !isToothFairyHost(window.location.hostname)
     setEligible(allowed)
     setHomeTarget(pathname === '/' ? document.getElementById('home-agent-slot') : null)
     if (!allowed) return

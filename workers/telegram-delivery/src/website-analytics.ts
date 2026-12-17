@@ -72,7 +72,12 @@ export function buildSathianAnalyticsRequests(): AnalyticsRequest[] {
   const productionHostname = exactDimension('hostName', 'sathian.ai')
   return [
     {
-      metrics: [metric('activeUsers'), metric('sessions'), metric('engagedSessions')],
+      metrics: [
+        metric('activeUsers'),
+        metric('sessions'),
+        metric('engagedSessions'),
+        metric('userEngagementDuration'),
+      ],
       dateRanges: [
         { startDate: '8daysAgo', endDate: '2daysAgo', name: 'current7' },
         { startDate: '15daysAgo', endDate: '9daysAgo', name: 'previous7' },
@@ -82,18 +87,26 @@ export function buildSathianAnalyticsRequests(): AnalyticsRequest[] {
     },
     {
       dimensions: [dimension('sessionSource'), dimension('sessionMedium')],
-      metrics: [metric('sessions')],
+      metrics: [metric('engagedSessions'), metric('sessions')],
       dateRanges: complete7,
-      orderBys: [descendingMetric('sessions')],
-      limit: '8',
+      orderBys: [descendingMetric('engagedSessions'), descendingMetric('sessions')],
+      limit: '10',
       dimensionFilter: productionHostname,
     },
     {
       dimensions: [dimension('landingPagePlusQueryString')],
-      metrics: [metric('sessions')],
+      metrics: [metric('engagedSessions'), metric('sessions'), metric('userEngagementDuration')],
       dateRanges: complete7,
-      orderBys: [descendingMetric('sessions')],
-      limit: '8',
+      orderBys: [descendingMetric('engagedSessions'), descendingMetric('sessions')],
+      limit: '10',
+      dimensionFilter: productionHostname,
+    },
+    {
+      dimensions: [dimension('country'), dimension('city')],
+      metrics: [metric('engagedSessions'), metric('sessions')],
+      dateRanges: complete7,
+      orderBys: [descendingMetric('engagedSessions'), descendingMetric('sessions')],
+      limit: '10',
       dimensionFilter: productionHostname,
     },
     {
@@ -122,11 +135,28 @@ function isNamedSource(source: string, medium: string): boolean {
     && !['(none)', '(not set)', ''].includes(medium)
 }
 
+function cleanLabel(value: string | undefined): string {
+  const trimmed = (value ?? '').trim()
+  return trimmed === '(not set)' ? '' : trimmed
+}
+
+function formatSourceLabel(source: string, medium: string): string {
+  if (source === '(direct)' && medium === '(none)') return 'direct'
+  const cleanSource = source || '(unknown)'
+  const cleanMedium = medium && medium !== '(none)' ? medium : ''
+  return (cleanMedium ? `${cleanSource} / ${cleanMedium}` : cleanSource).slice(0, 160)
+}
+
 export function parseSathianAnalyticsResponse(
   payload: AnalyticsBatchResponse,
 ): WebsiteTrafficMetrics {
   const reports = payload.reports ?? []
-  const windows = new Map<string, { users: number; sessions: number; engagedSessions: number }>()
+  const windows = new Map<string, {
+    users: number
+    sessions: number
+    engagedSessions: number
+    engagementSeconds: number
+  }>()
   for (const row of reports[0]?.rows ?? []) {
     const name = row.dimensionValues?.[0]?.value
     if (!name) continue
@@ -134,40 +164,109 @@ export function parseSathianAnalyticsResponse(
       users: numberAt(row.metricValues, 0),
       sessions: numberAt(row.metricValues, 1),
       engagedSessions: numberAt(row.metricValues, 2),
+      engagementSeconds: numberAt(row.metricValues, 3),
     })
   }
 
-  const namedSource = (reports[1]?.rows ?? []).find((row) => isNamedSource(
-    row.dimensionValues?.[0]?.value ?? '',
-    row.dimensionValues?.[1]?.value ?? '',
-  ))
-  const source = namedSource?.dimensionValues?.[0]?.value ?? null
-  const medium = namedSource?.dimensionValues?.[1]?.value ?? null
-  const landingPage = (reports[2]?.rows ?? []).find((row) => {
-    const path = row.dimensionValues?.[0]?.value ?? ''
-    return path !== '' && path !== '(not set)'
+  const sourceRows = (reports[1]?.rows ?? []).map((row) => {
+    const source = (row.dimensionValues?.[0]?.value ?? '').trim()
+    const medium = (row.dimensionValues?.[1]?.value ?? '').trim()
+    const engagedSessions = numberAt(row.metricValues, 0)
+    const sessions = numberAt(row.metricValues, 1)
+    return { source, medium, engagedSessions, sessions }
   })
-  const emptyWindow = { users: 0, sessions: 0, engagedSessions: 0 }
+
+  const engagedSources = sourceRows
+    .filter((row) => row.engagedSessions > 0 && (row.source !== '' || row.medium !== ''))
+    .slice(0, 5)
+    .map((row) => ({
+      sourceMedium: formatSourceLabel(row.source, row.medium),
+      engagedSessions: row.engagedSessions,
+      sessions: row.sessions,
+    }))
+
+  const namedSource = sourceRows.find((row) => isNamedSource(row.source, row.medium))
+
+  // Merge landing pages that differ only by query strings (e.g. UTM tags).
+  const pageBuckets = new Map<string, {
+    engagedSessions: number
+    sessions: number
+    engagementSeconds: number
+  }>()
+  for (const row of reports[2]?.rows ?? []) {
+    const rawPath = (row.dimensionValues?.[0]?.value ?? '').trim()
+    if (!rawPath || rawPath === '(not set)') continue
+    const cleanPath = (rawPath.split('?', 1)[0] || '/').slice(0, 200)
+    const existing = pageBuckets.get(cleanPath) ?? {
+      engagedSessions: 0,
+      sessions: 0,
+      engagementSeconds: 0,
+    }
+    existing.engagedSessions += numberAt(row.metricValues, 0)
+    existing.sessions += numberAt(row.metricValues, 1)
+    existing.engagementSeconds += numberAt(row.metricValues, 2)
+    pageBuckets.set(cleanPath, existing)
+  }
+
+  const sortedPages = Array.from(pageBuckets.entries())
+    .sort((a, b) => (
+      b[1].engagedSessions - a[1].engagedSessions
+      || b[1].sessions - a[1].sessions
+    ))
+
+  const topPages = sortedPages
+    .filter(([, stats]) => stats.engagedSessions > 0)
+    .slice(0, 5)
+    .map(([path, stats]) => ({
+      path,
+      engagedSessions: stats.engagedSessions,
+      sessions: stats.sessions,
+      avgEngagedSeconds: stats.engagedSessions > 0
+        ? Math.round(stats.engagementSeconds / stats.engagedSessions)
+        : 0,
+    }))
+
+  const topLocations = (reports[3]?.rows ?? [])
+    .map((row) => {
+      const country = cleanLabel(row.dimensionValues?.[0]?.value)
+      const city = cleanLabel(row.dimensionValues?.[1]?.value)
+      const engagedSessions = numberAt(row.metricValues, 0)
+      const sessions = numberAt(row.metricValues, 1)
+      const label = city && country
+        ? `${city}, ${country}`
+        : (country || city)
+      return { label: label.slice(0, 120), engagedSessions, sessions }
+    })
+    .filter((row) => row.engagedSessions > 0 && row.label !== '')
+    .slice(0, 5)
+
+  const emptyWindow = { users: 0, sessions: 0, engagedSessions: 0, engagementSeconds: 0 }
   const current7 = windows.get('current7') ?? emptyWindow
   const previous7 = windows.get('previous7') ?? emptyWindow
   const current28 = windows.get('current28') ?? emptyWindow
-  const landingPagePath = landingPage?.dimensionValues?.[0]?.value
-    ?.split('?', 1)[0]
-    .slice(0, 200) ?? null
+  const leadingPage = sortedPages[0]
 
   return {
     last7Users: current7.users,
     last7Sessions: current7.sessions,
     last7EngagedSessions: current7.engagedSessions,
+    last7AvgEngagedSeconds: current7.engagedSessions > 0
+      ? Math.round(current7.engagementSeconds / current7.engagedSessions)
+      : 0,
     previous7Users: previous7.users,
     previous7Sessions: previous7.sessions,
     last28Users: current28.users,
     last28Sessions: current28.sessions,
-    last7AgentNotes: numberAt(reports[3]?.rows?.[0]?.metricValues, 0),
-    leadingSourceMedium: source && medium ? `${source} / ${medium}`.slice(0, 160) : null,
-    leadingSourceSessions: numberAt(namedSource?.metricValues, 0),
-    leadingLandingPage: landingPagePath,
-    leadingLandingPageSessions: numberAt(landingPage?.metricValues, 0),
+    last7AgentNotes: numberAt(reports[4]?.rows?.[0]?.metricValues, 0),
+    leadingSourceMedium: namedSource
+      ? `${namedSource.source} / ${namedSource.medium}`.slice(0, 160)
+      : null,
+    leadingSourceSessions: namedSource?.sessions ?? 0,
+    leadingLandingPage: leadingPage?.[0] ?? null,
+    leadingLandingPageSessions: leadingPage?.[1].sessions ?? 0,
+    topSources: engagedSources,
+    topLocations,
+    topPages,
   }
 }
 

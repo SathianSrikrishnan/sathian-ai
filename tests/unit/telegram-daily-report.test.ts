@@ -25,6 +25,7 @@ const websiteTraffic: WebsiteTrafficMetrics = {
   last7Users: 19,
   last7Sessions: 57,
   last7EngagedSessions: 35,
+  last7AvgEngagedSeconds: 84,
   previous7Users: 14,
   previous7Sessions: 42,
   last28Users: 50,
@@ -34,6 +35,18 @@ const websiteTraffic: WebsiteTrafficMetrics = {
   leadingSourceSessions: 14,
   leadingLandingPage: '/writings',
   leadingLandingPageSessions: 26,
+  topSources: [
+    { sourceMedium: 'luma / referral', engagedSessions: 12, sessions: 14 },
+    { sourceMedium: 'google / organic', engagedSessions: 8, sessions: 10 },
+  ],
+  topLocations: [
+    { label: 'Toronto, Canada', engagedSessions: 20, sessions: 25 },
+    { label: 'Austin, United States', engagedSessions: 6, sessions: 8 },
+  ],
+  topPages: [
+    { path: '/writings', engagedSessions: 20, sessions: 26, avgEngagedSeconds: 120 },
+    { path: '/about', engagedSessions: 8, sessions: 12, avgEngagedSeconds: 55 },
+  ],
 }
 
 const workerSource = readFileSync(
@@ -53,27 +66,27 @@ describe('private Telegram daily front-door report', () => {
     expect(isTorontoDigestTime(new Date('2026-01-18T12:00:00.000Z'))).toBe(false)
   })
 
-  it('formats a content-free 24-hour funnel and health summary', () => {
+  it('formats a content-free daily pulse with engaged visitor intelligence', () => {
     const message = buildDailyReportMessage(
       metrics,
       new Date('2026-07-18T12:00:00.000Z'),
       websiteTraffic,
     )
-    expect(message.text).toContain('Sathian.ai daily front-door report')
+    expect(message.text).toContain('Sathian.ai daily pulse')
     expect(message.text).toContain('Site sessions:</b> 24')
-    expect(message.text).toContain('Widget views:</b> 13')
-    expect(message.text).toContain('Reply-enabled:</b> 2')
-    expect(message.text).toContain('Delivery backlog:</b> 1')
-    expect(message.text).toContain('Website reach')
-    expect(message.text).toContain('7 complete days:</b> 19 GA4 active users · 57 sessions')
-    expect(message.text).toContain('Engaged sessions:</b> 35 (61%)')
-    expect(message.text).toContain('vs prior 7 days:</b> active users +36% · sessions +36%')
-    expect(message.text).toContain('28 complete days:</b> 50 GA4 active users · 117 sessions')
-    expect(message.text).toContain('Production hostname:</b> sathian.ai only')
-    expect(message.text).toContain('not verified people')
-    expect(message.text).toContain('Notes sent:</b> 1')
-    expect(message.text).toContain('Top named source:</b> luma / referral · 14 sessions')
-    expect(message.text).toContain('Top landing page:</b> /writings · 26 sessions')
+    expect(message.text).toContain('Chat opens:</b> 13')
+    expect(message.text).toContain('Human turns:</b> 7')
+    expect(message.text).toContain('reply-enabled: 2')
+    expect(message.text).toContain('backlog 1')
+    expect(message.text).toContain('Engaged visits:</b> 35 / 57 (61%)')
+    expect(message.text).toContain('Avg read:</b> 1m 24s')
+    expect(message.text).toContain('Active users:</b> 19 (+36% vs prior 7d)')
+    expect(message.text).toContain('28d:</b> 50 users')
+    expect(message.text).toContain('Notes:</b> 1')
+    expect(message.text).toContain('luma / referral · 12 engaged (14 total)')
+    expect(message.text).toContain('Toronto, Canada · 20 engaged')
+    expect(message.text).toContain('/writings · 20 engaged · 2m avg')
+    expect(message.text).toContain('Hostname: sathian.ai')
     expect(JSON.stringify(message)).not.toMatch(/message|email|visitor content/i)
   })
 
@@ -83,12 +96,20 @@ describe('private Telegram daily front-door report', () => {
       new Date('2026-07-18T12:00:00.000Z'),
       {
         ...websiteTraffic,
-        leadingSourceMedium: 'partner <launch> / referral',
-        leadingLandingPage: '/writing?a=1&b=2',
+        topSources: [
+          { sourceMedium: 'partner <launch> / referral', engagedSessions: 4, sessions: 5 },
+        ],
+        topLocations: [
+          { label: 'A&B City, Canada', engagedSessions: 4, sessions: 5 },
+        ],
+        topPages: [
+          { path: '/writing?a=1&b=2', engagedSessions: 4, sessions: 5, avgEngagedSeconds: 42 },
+        ],
       },
     )
 
     expect(message.text).toContain('partner &lt;launch&gt; / referral')
+    expect(message.text).toContain('A&amp;B City, Canada')
     expect(message.text).toContain('/writing?a=1&amp;b=2')
     expect(message.text).not.toContain('<launch>')
   })
@@ -125,7 +146,7 @@ describe('private Telegram daily front-door report', () => {
     })
 
     expect(sendMessage).toHaveBeenCalledOnce()
-    expect(sendMessage.mock.calls[0][0].text).toContain('Website reach:</b> temporarily unavailable')
+    expect(sendMessage.mock.calls[0][0].text).toContain('Visitor intelligence:</b> temporarily unavailable')
   })
 
   it('skips the alternate UTC trigger outside the Toronto 8am hour', async () => {

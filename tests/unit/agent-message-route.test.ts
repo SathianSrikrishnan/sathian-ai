@@ -466,6 +466,7 @@ describe('public agent message route', () => {
     expect(routeSource).toContain('consumeGlobalModelQuota')
     expect(routeSource).toContain('isAuthorizedAgentTesterRequest')
     expect(routeSource).toMatch(/isAuthorizedAgentTesterRequest\(request\)[\s\S]*return false/)
+    expect(routeSource).toMatch(/if\s*\(isAuthorizedTester\s*&&\s*operationalEvent\.event\s*!==\s*'agent_answer_model_failed'\)\s*return/)
     expect(routeSource).toMatch(/typeof data !== 'boolean'\s*\?\s*true\s*:\s*!data/)
     expect(routeSource).not.toMatch(/const requestTimes = new Map/)
   })

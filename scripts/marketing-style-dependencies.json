@@ -36,6 +36,7 @@
   "src/lib/constants.ts",
   "src/lib/learn/route-policy.ts",
   "src/lib/plain-words.ts",
+  "src/lib/posthog-client.ts",
   "src/lib/publish-gate.ts",
   "src/lib/site-analytics.ts",
   "src/lib/site-host.ts",

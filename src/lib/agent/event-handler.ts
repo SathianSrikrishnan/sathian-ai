@@ -25,9 +25,15 @@ function json(body: unknown, status: number): Response {
   return Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
 }
 
+const SCANNER_PATH_PATTERN = /\.(xml|rss|php|env|sql|bak|zip|gz|tar|ini|log|yml|yaml|json|txt)$/i
+const SCANNER_PREFIX_PATTERN = /^\/(wp-|xmlrpc|cgi-bin|\.well-known|\.git)/i
+
 function safePage(value: unknown): string | null {
   if (typeof value !== 'string' || !value.startsWith('/') || value.startsWith('//')) return null
-  return value.length <= 256 ? value : null
+  if (value.length > 256) return null
+  const pathname = value.split(/[?#]/, 1)[0]
+  if (SCANNER_PATH_PATTERN.test(pathname) || SCANNER_PREFIX_PATTERN.test(pathname)) return null
+  return value
 }
 
 function isSameEventOrigin(request: Request): boolean {

@@ -36,7 +36,7 @@ function json(body: unknown, status = 200): Response {
   })
 }
 
-function createDefaultHandler(): ReturnType<typeof createAgentMessageHandler> | null {
+function createDefaultHandler(isAuthorizedTester = false): ReturnType<typeof createAgentMessageHandler> | null {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
   if (!url || !serviceRoleKey) return null
@@ -94,6 +94,9 @@ function createDefaultHandler(): ReturnType<typeof createAgentMessageHandler> | 
       const log = JSON.stringify(createOperationalLog(operationalEvent))
       if (operationalEvent.event === 'agent_answer_model_failed') console.error(log)
       else console.info(log)
+      // Authorized daily CI smoke tests should never inflate public visitor turn counts,
+      // while model failures still surface so outages are never hidden.
+      if (isAuthorizedTester && operationalEvent.event !== 'agent_answer_model_failed') return
       const { error } = await serviceClient
         .from('audit_events')
         .insert(createOperationalAuditRow(operationalEvent, policyVersion))
@@ -106,7 +109,7 @@ export async function POST(request: Request): Promise<Response> {
   if (process.env.PUBLIC_AGENT_ENABLED !== 'true') {
     return json({ error: 'The site agent is not active yet.' }, 503)
   }
-  const handler = createDefaultHandler()
+  const handler = createDefaultHandler(isAuthorizedAgentTesterRequest(request))
   if (!handler) return json({ error: 'The site agent is temporarily unavailable.' }, 503)
   return handler(request)
 }

@@ -217,7 +217,7 @@ export async function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     '/api/:path*',
-    // Match all paths for subdomain routing
-    '/((?!_next/static|_next/image|favicon.ico).*)',
+    // Match all paths for subdomain routing (skip static assets and first-party PostHog proxy)
+    '/((?!_next/static|_next/image|favicon.ico|ingest).*)',
   ],
 }

@@ -10,6 +10,7 @@ export default function NotFound() {
   return (
     <div
       data-theme="dark"
+      data-not-found="true"
       style={{
         background: 'var(--hub-bg-primary)',
         color: 'var(--hub-text-primary)',
