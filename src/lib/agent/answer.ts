@@ -181,7 +181,7 @@ function directIntentCard(message: string, cards: PublicMemoryCard[]): {
       actionLabel: 'Start learning',
     },
     {
-      matches: /\b(proof(?: of (?:growth|love))?|founding famil(?:y|ies)|seven chapters|7 chapters)\b/i.test(message) && !/\b(proof of (?:work|stake|history)|cryptograph|mathematical|mainnet|contract|audit)\b/i.test(message),
+      matches: /\b(proof(?: of (?:growth|love))?|founding famil(?:y|ies)|seven chapters|7 chapters)\b/i.test(message) && !/\b(proof of (?:work|stake|history)|cryptograph|mathematical|mainnet|contract|audit|on-?chain|solscan|squads|multisig|program)\b/i.test(message),
       card: find((card) => card.id === 'proof-front-door'),
       actionLabel: 'Watch PROOF · join the founding families',
     },
@@ -194,6 +194,12 @@ function directIntentCard(message: string, cards: PublicMemoryCard[]): {
       matches: /\b(what can you do|how can you help|what can i ask|what can i find (?:here|on (?:this|the) site)|what (?:are )?the main sections(?: of (?:this|the) site)?|help me (?:use|navigate|explore)(?: (?:this|the) site)?|what features does (?:this|the) site agent have|site guide)\b/i.test(message),
       card: find((card) => card.id === 'site-agent-capabilities'),
       actionLabel: 'Browse featured work',
+    },
+    {
+      matches: /\b(on-?chain|solscan|program id|squads|multisig)\b/i.test(message)
+        && /\b(proof|verify|inspect|show|program|contract|solana)\b/i.test(message),
+      card: find((card) => card.id === 'tooth-fairy-network-mainnet-proof'),
+      actionLabel: 'Inspect on Solscan',
     },
     {
       matches: Boolean(projectMatch),

@@ -45,11 +45,6 @@ const nextConfig = {
         permanent: false,
       },
       {
-        source: '/btc-atlas',
-        destination: 'https://btc.sathian.ai',
-        permanent: true,
-      },
-      {
         source: '/toothfairy',
         destination: 'https://toothfairybank.com',
         permanent: true,
@@ -82,12 +77,13 @@ const nextConfig = {
     ]
   },
   async headers() {
+    const devEval = process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''
     const csp = [
       "default-src 'self'",
       "base-uri 'self'",
       "object-src 'none'",
       "frame-ancestors 'none'",
-      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://va.vercel-scripts.com https://static.cloudflareinsights.com https://challenges.cloudflare.com",
+      `script-src 'self' 'unsafe-inline'${devEval} https://www.googletagmanager.com https://va.vercel-scripts.com https://static.cloudflareinsights.com https://challenges.cloudflare.com`,
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https://media.sathian.ai https://*.supabase.co https://www.googletagmanager.com https://*.google-analytics.com https://www.google.com https://www.google.ca https://stats.g.doubleclick.net",
       "font-src 'self' data:",

@@ -17,8 +17,7 @@ export const metadata: Metadata = {
 
 const links = {
   agentTab: {
-    demo: 'https://agenttab.sathian.ai',
-    presentation: 'https://agenttab.sathian.ai/presentation',
+    story: '/writings/a-corporate-card-for-code',
     github: 'https://github.com/SathianSrikrishnan/monad-blitz-toronto',
     contract: 'https://testnet.monadscan.com/address/0x9b223107e5724619cbfe06f4847eb097b46a8f16',
   },
@@ -70,8 +69,7 @@ export default function HackathonsPage() {
               image="/media/a-corporate-card-for-code-agenttab.png"
               imageAlt="AgentTab allowance and payment-policy dashboard"
               links={[
-                { href: links.agentTab.demo, label: 'Live demo' },
-                { href: links.agentTab.presentation, label: 'Presentation' },
+                { href: links.agentTab.story, label: 'Read the build note' },
                 { href: links.agentTab.github, label: 'GitHub' },
                 { href: links.agentTab.contract, label: 'On-chain contract' },
               ]}
@@ -111,16 +109,20 @@ export default function HackathonsPage() {
           <h2 id="more-builds">More builds &amp; experiments</h2>
           <div className="minimal-more-list">
             {MORE_BUILDS.map((project) => {
+              const href = project.pageHref ?? project.href
+              const isRetiredDemo = href === '/hackathons#more-builds'
               const content = (
                 <>
                   <span className="minimal-more-thumb">
                     {project.image ? <Image src={project.image} alt="" fill sizes="136px" /> : <span aria-hidden="true" />}
                   </span>
                   <strong>{project.name}</strong>
-                  <span className="minimal-label">{project.label}</span>
+                  <span className="minimal-label">{isRetiredDemo ? `${project.label} · PREVIEW RETIRED` : project.label}</span>
                 </>
               )
-              const href = project.pageHref ?? project.href
+              if (isRetiredDemo) {
+                return <div key={project.name} className="minimal-more-retired">{content}</div>
+              }
               return href.startsWith('/') ? (
                 <Link key={project.name} href={href}>{content}</Link>
               ) : (

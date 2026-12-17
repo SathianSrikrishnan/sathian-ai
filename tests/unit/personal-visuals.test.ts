@@ -12,32 +12,19 @@ describe('requested homepage artwork correction', () => {
     const home = read('src/components/home/HomeClient.tsx')
     expect(home).not.toContain('HomeMoments')
     expect(home).not.toContain("'use client'")
-    expect(home.indexOf('id="home-agent-slot"')).toBeLessThan(home.indexOf('founder-quick-questions'))
-    expect(home.indexOf('founder-quick-questions')).toBeLessThan(home.indexOf('aria-labelledby="building-now"'))
+    expect(home.indexOf('id="verify"')).toBeLessThan(home.indexOf('id="home-agent-slot"'))
+    expect(home.indexOf('id="home-agent-slot"')).toBeLessThan(home.indexOf('aria-labelledby="building-now"'))
     expect(home).toContain('<FollowSath profiles />')
     expect(home.match(/Meet Sathian/g)).toHaveLength(1)
   })
 
-  it('keeps Who and What static and puts mini carousels only in Where, When and Why', () => {
+  it('uses Sathian’s fast founder photo in the hero and removes the five accordion cards', () => {
     const home = read('src/components/home/HomeClient.tsx')
-    expect(home.match(/<QuestionArtwork /g)).toHaveLength(2)
-    expect(home.match(/<HomeHeroCarousel \/>/g)).toHaveLength(1)
-    expect(home.match(/<ArtworkCarousel /g)).toHaveLength(3)
-    expect(home).not.toContain('additional=')
-    const questionCards = [...home.matchAll(/<article className=\{artworkStyles.card\}>([\s\S]*?)<\/article>/g)]
-    expect(questionCards).toHaveLength(5)
-    const headings = ['Who I am.', 'What I build.', 'Where to begin.', 'When to start.', 'Why it matters.']
-    questionCards.forEach((match, index) => {
-      const card = match[1]
-      expect(card).toContain(headings[index])
-      expect(card.indexOf(index < 2 ? '<QuestionArtwork ' : '<ArtworkCarousel ')).toBeLessThan(card.indexOf('<details>'))
-      expect(card.slice(card.indexOf('<details>'))).not.toMatch(/<ArtworkCarousel|<QuestionArtwork|<button/)
-    })
-    expect(questionCards[0][1]).toContain('/village/review-oct31/who-dad.webp')
-    expect(questionCards[1][1]).toContain('/village/review-oct31/what-gift.webp')
-    for (const [index, key] of ['where', 'when', 'why'].entries()) {
-      expect(questionCards[index + 2][1]).toContain(`slides={HOME_QUESTION_SLIDES.${key}}`)
-    }
+    expect(home).toContain('/village/performance-nov2/founder-film-poster.webp')
+    expect(home).not.toContain('founder-quick-questions')
+    expect(home).not.toContain('<HomeHeroCarousel />')
+    expect(home).not.toContain('<ArtworkCarousel ')
+    expect(home).toContain('Verify me in 15 seconds')
     const staticArtwork = read('src/components/home/QuestionArtwork.tsx')
     expect(staticArtwork).not.toContain("'use client'")
     expect(staticArtwork).toContain('loading="lazy"')

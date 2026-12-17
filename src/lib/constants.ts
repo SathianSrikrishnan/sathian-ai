@@ -11,16 +11,16 @@ export type ChatSuggestion = {
 
 export const CHAT_SUGGESTIONS: readonly ChatSuggestion[] = [
   {
-    id: 'tooth-fairy-network',
-    label: 'Tell me about Tooth Fairy Bank',
+    id: 'no-token-check',
+    label: 'Is Tooth Fairy Bank a crypto token?',
     action: 'submit_question',
-    message: 'Tell me about Tooth Fairy Bank',
+    message: 'Is Tooth Fairy Bank a crypto token or does it promise APY?',
   },
   {
-    id: 'give-gift',
-    label: 'Give a child their first US Dollar vault',
+    id: 'onchain-proof',
+    label: 'Show me real on-chain proof',
     action: 'submit_question',
-    message: 'How do I give a child their first digital wallet?',
+    message: 'Show me real on-chain Solana proof for Tooth Fairy Bank.',
   },
   {
     id: 'current-work',
@@ -40,7 +40,6 @@ export const ALLOWED_ORIGINS = [
   'https://proof.sathian.ai',
   'https://www.sathian.ai',
   'https://studio.sathian.ai',
-  'https://btc.sathian.ai',
   'https://toothfairy.sathian.ai',
   'https://toothfairybank.com',
   'https://www.toothfairybank.com',

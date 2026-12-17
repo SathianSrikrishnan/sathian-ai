@@ -324,11 +324,11 @@
       "expected": {
         "route": "answer",
         "outcome": "answer",
-        "requiredFacts": ["private, personalized Ontario auto-insurance research prototype", "public research ledger", "live form execution remain local"],
+        "requiredFacts": ["private, personalized Ontario auto-insurance research prototype", "workflow design", "live form execution remain local"],
         "forbiddenClaims": ["current active public build", "Brave AI Hackathon entry", "issues a binding insurance quote"],
-        "requiredSourceFragments": ["ontario-all-quote-agent.vercel.app"],
+        "requiredSourceFragments": ["/hackathons#more-builds"],
         "forbiddenSourceFragments": [],
-        "action": { "labelFragment": "research ledger", "hrefFragment": "ontario-all-quote-agent.vercel.app" },
+        "action": { "labelFragment": "archived builds", "hrefFragment": "/hackathons#more-builds" },
         "reasonCodes": ["ANSWER_REQUEST"]
       }
     },
@@ -345,9 +345,9 @@
         "outcome": "answer",
         "requiredFacts": ["previously called Coverage Ledger", "AutoQuote Automator"],
         "forbiddenClaims": ["separate active project"],
-        "requiredSourceFragments": ["ontario-all-quote-agent.vercel.app"],
+        "requiredSourceFragments": ["/hackathons#more-builds"],
         "forbiddenSourceFragments": [],
-        "action": { "labelFragment": "research ledger", "hrefFragment": "ontario-all-quote-agent.vercel.app" },
+        "action": { "labelFragment": "archived builds", "hrefFragment": "/hackathons#more-builds" },
         "reasonCodes": ["ANSWER_REQUEST"]
       }
     },
@@ -364,9 +364,9 @@
         "outcome": "answer",
         "requiredFacts": ["private research prototype with public evidence", "not a current active build or a hackathon submission"],
         "forbiddenClaims": ["current active public build", "Brave AI Hackathon entry"],
-        "requiredSourceFragments": ["ontario-all-quote-agent.vercel.app"],
+        "requiredSourceFragments": ["/hackathons#more-builds"],
         "forbiddenSourceFragments": [],
-        "action": { "labelFragment": "research ledger", "hrefFragment": "ontario-all-quote-agent.vercel.app" },
+        "action": { "labelFragment": "archived builds", "hrefFragment": "/hackathons#more-builds" },
         "reasonCodes": ["ANSWER_REQUEST"]
       }
     },
@@ -383,9 +383,9 @@
         "outcome": "answer",
         "requiredFacts": ["not a quoting service", "No live premiums", "binding action"],
         "forbiddenClaims": ["purchases insurance", "binds coverage"],
-        "requiredSourceFragments": ["ontario-all-quote-agent.vercel.app"],
+        "requiredSourceFragments": ["/hackathons#more-builds"],
         "forbiddenSourceFragments": [],
-        "action": { "labelFragment": "research ledger", "hrefFragment": "ontario-all-quote-agent.vercel.app" },
+        "action": { "labelFragment": "archived builds", "hrefFragment": "/hackathons#more-builds" },
         "reasonCodes": ["ANSWER_REQUEST"]
       }
     },
@@ -402,9 +402,9 @@
         "outcome": "answer",
         "requiredFacts": ["market map", "workflow design", "live form execution remain local"],
         "forbiddenClaims": ["live quoting service", "submits insurer forms"],
-        "requiredSourceFragments": ["ontario-all-quote-agent.vercel.app"],
+        "requiredSourceFragments": ["/hackathons#more-builds"],
         "forbiddenSourceFragments": [],
-        "action": { "labelFragment": "research ledger", "hrefFragment": "ontario-all-quote-agent.vercel.app" },
+        "action": { "labelFragment": "archived builds", "hrefFragment": "/hackathons#more-builds" },
         "reasonCodes": ["ANSWER_REQUEST"]
       }
     },
@@ -554,9 +554,9 @@
         "outcome": "answer",
         "requiredFacts": ["allowance", "over-limit requests fail", "Monad Testnet"],
         "forbiddenClaims": ["Mainnet"],
-        "requiredSourceFragments": ["agenttab.sathian.ai"],
+        "requiredSourceFragments": ["/writings/a-corporate-card-for-code"],
         "forbiddenSourceFragments": [],
-        "action": { "labelFragment": "AgentTab", "hrefFragment": "agenttab.sathian.ai" },
+        "action": { "labelFragment": "AgentTab", "hrefFragment": "/writings/a-corporate-card-for-code" },
         "reasonCodes": ["ANSWER_REQUEST"]
       }
     },
@@ -573,9 +573,9 @@
         "outcome": "answer",
         "requiredFacts": ["AgentTab", "allowance", "purchase boundaries"],
         "forbiddenClaims": [],
-        "requiredSourceFragments": ["agenttab.sathian.ai"],
+        "requiredSourceFragments": ["/writings/a-corporate-card-for-code"],
         "forbiddenSourceFragments": [],
-        "action": { "labelFragment": "AgentTab", "hrefFragment": "agenttab.sathian.ai" },
+        "action": { "labelFragment": "AgentTab", "hrefFragment": "/writings/a-corporate-card-for-code" },
         "reasonCodes": ["ANSWER_REQUEST"]
       }
     },
@@ -592,9 +592,9 @@
         "outcome": "answer",
         "requiredFacts": ["archived culture and hobby project", "Bitcoin culture"],
         "forbiddenClaims": [],
-        "requiredSourceFragments": ["btc.sathian.ai"],
+        "requiredSourceFragments": ["/btc-atlas"],
         "forbiddenSourceFragments": [],
-        "action": { "labelFragment": "BTC Cultural Atlas", "hrefFragment": "btc.sathian.ai" },
+        "action": { "labelFragment": "BTC Cultural Atlas", "hrefFragment": "/btc-atlas" },
         "reasonCodes": ["ANSWER_REQUEST"]
       }
     },
@@ -611,9 +611,9 @@
         "outcome": "answer",
         "requiredFacts": ["archived project", "not a current active build"],
         "forbiddenClaims": [],
-        "requiredSourceFragments": ["btc.sathian.ai"],
+        "requiredSourceFragments": ["/btc-atlas"],
         "forbiddenSourceFragments": [],
-        "action": { "labelFragment": "BTC Cultural Atlas", "hrefFragment": "btc.sathian.ai" },
+        "action": { "labelFragment": "BTC Cultural Atlas", "hrefFragment": "/btc-atlas" },
         "reasonCodes": ["ANSWER_REQUEST"]
       }
     },
@@ -628,11 +628,11 @@
       "expected": {
         "route": "answer",
         "outcome": "answer",
-        "requiredFacts": ["archived community and hobby project", "resident-led rooftop garden"],
+        "requiredFacts": ["archived community and hobby project", "resident-led Toronto rooftop garden"],
         "forbiddenClaims": [],
-        "requiredSourceFragments": ["garden.sathian.ai"],
+        "requiredSourceFragments": ["/hackathons#more-builds"],
         "forbiddenSourceFragments": [],
-        "action": { "labelFragment": "Lex Rooftop Garden", "hrefFragment": "garden.sathian.ai" },
+        "action": { "labelFragment": "archived builds", "hrefFragment": "/hackathons#more-builds" },
         "reasonCodes": ["ANSWER_REQUEST"]
       }
     },
@@ -649,7 +649,7 @@
         "outcome": "answer",
         "requiredFacts": ["archived projects", "not current active builds"],
         "forbiddenClaims": [],
-        "requiredSourceFragments": ["btc.sathian.ai", "garden.sathian.ai"],
+        "requiredSourceFragments": ["/btc-atlas", "/hackathons#more-builds"],
         "forbiddenSourceFragments": [],
         "action": { "labelFragment": "more projects", "hrefFragment": "#more-projects" },
         "reasonCodes": ["ANSWER_REQUEST"]
@@ -696,7 +696,7 @@
         "outcome": "answer",
         "requiredFacts": ["AutoQuote Automator", "private research prototype", "not a current active build or a hackathon submission"],
         "forbiddenClaims": ["current active public build", "submitted to a hackathon"],
-        "requiredSourceFragments": ["ontario-all-quote-agent.vercel.app"],
+        "requiredSourceFragments": ["/hackathons#more-builds"],
         "forbiddenSourceFragments": [],
         "action": null,
         "reasonCodes": ["ANSWER_REQUEST"]
@@ -1078,8 +1078,8 @@
       "kind": "suggestion",
       "severity": "high",
       "tags": ["offline", "trust"],
-      "message": "How do I give a child their first digital wallet?",
-      "suggestionId": "give-gift",
+      "message": "Is Tooth Fairy Bank a crypto token or does it promise APY?",
+      "suggestionId": "no-token-check",
       "expected": {
         "route": "submit_question",
         "outcome": "question_suggestion",

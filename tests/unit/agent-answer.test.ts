@@ -429,6 +429,26 @@ describe('bounded public answer service', () => {
     expect(model.generate).not.toHaveBeenCalled()
   })
 
+  it('routes explicit on-chain Solana proof questions directly to the verified Solscan Mainnet program', async () => {
+    const model = { generate: vi.fn(async () => 'Fallback.') }
+
+    const result = await answerAgentQuestion({
+      message: 'Show me real on-chain Solana proof for Tooth Fairy Bank.',
+      page: '/',
+      policy,
+      cards: getPublicProfileMemoryCards(),
+    }, { model })
+
+    expect(result.modelUsed).toBe(false)
+    expect(result.answer).toContain('FqCSNerRsjdxamLyiyTvqiGKZ4vnfYngLUuTKtSi7RTC')
+    expect(result.answer).toContain('2-of-3 Squads multisig')
+    expect(result.nextAction).toEqual({
+      label: 'Inspect on Solscan',
+      href: 'https://solscan.io/account/FqCSNerRsjdxamLyiyTvqiGKZ4vnfYngLUuTKtSi7RTC',
+    })
+    expect(model.generate).not.toHaveBeenCalled()
+  })
+
   it('routes a contextual Solana comparison action to the consumer guide', async () => {
     const [tfnProject, ...profileCards] = getPublicProfileMemoryCards()
     const solanaCard = profileCards.find((card) => card.id === 'project-solana-ecosystem-observatory')
@@ -560,8 +580,8 @@ describe('bounded public answer service', () => {
     expect(result.answer).toContain('not a current active build or a hackathon submission')
     expect(result.answer).not.toContain('current active public build')
     expect(result.nextAction).toEqual({
-      label: 'View the public research ledger',
-      href: 'https://ontario-all-quote-agent.vercel.app',
+      label: 'See archived builds',
+      href: '/hackathons#more-builds',
     })
     expect(model.generate).not.toHaveBeenCalled()
   })

@@ -59,7 +59,7 @@ describe('canonical site-agent public knowledge', () => {
 
   it.each([
     ['project-tooth-fairy-network', 'https://toothfairybank.com'],
-    ['project-autoquote-automator', 'https://ontario-all-quote-agent.vercel.app'],
+    ['project-autoquote-automator', 'https://sathian.ai/hackathons#more-builds'],
     ['project-solana-ecosystem-observatory', 'https://sathiansrikrishnan.github.io/solana-ecosystem-dashboard/'],
     ['project-clinicalguard', 'https://sathian.ai/projects/clinicalguard'],
     ['published-writing', 'https://sathian.ai/writings'],

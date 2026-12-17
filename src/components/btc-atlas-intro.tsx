@@ -429,12 +429,10 @@ export function BtcAtlasIntro() {
             )
           })}
 
-          {/* Explore All card */}
+          {/* Archived note card */}
           <ScrollReveal delay={0.4}>
             <a
-              href="https://btc.sathian.ai"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/writings/the-map-was-already-wrong"
               className="group glass-card rounded-2xl p-6 block h-full transition-all"
               style={{
                 background: `linear-gradient(135deg, ${C.nebula}08, ${C.aurora}05)`,
@@ -445,13 +443,13 @@ export function BtcAtlasIntro() {
                 style={{ background: `linear-gradient(90deg, ${C.nebula}, ${C.aurora})` }}
               />
               <h3 className="font-display text-base font-semibold mb-3" style={{ color: `${C.text}dd` }}>
-                Explore the full atlas
+                Archived cultural experiment
               </h3>
               <p className="font-mono text-xs mb-4" style={{ color: `${C.text}44` }}>
-                463 markers across all pillars. Globe view, map view, live price.
+                463 markers across all pillars. Standalone interactive map retired; read the essay behind it.
               </p>
               <div className="flex items-center gap-1.5 text-xs font-mono text-gradient-cosmic">
-                <span>Launch Atlas</span>
+                <span>Read the essay</span>
                 <svg
                   width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
                   className="transition-transform group-hover:translate-x-1"
@@ -482,25 +480,21 @@ export function BtcAtlasIntro() {
           {/* CTAs */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
-              href="https://btc.sathian.ai"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/writings/the-map-was-already-wrong"
               className="font-display rounded-xl px-10 py-4 text-sm font-semibold transition-all hover:scale-105 inline-flex items-center gap-2"
               style={{
                 color: C.bg,
                 background: `linear-gradient(135deg, ${C.nebula}, ${C.aurora})`,
               }}
             >
-              Explore the Atlas
+              Read the Essay
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
             </a>
 
             <a
-              href="https://btc.sathian.ai/about"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/hackathons"
               className="font-display rounded-xl px-10 py-4 text-sm font-semibold transition-all hover:scale-105 inline-flex items-center gap-2"
               style={{
                 color: C.aurora,
@@ -508,7 +502,7 @@ export function BtcAtlasIntro() {
                 border: '1px solid rgba(255,255,255,0.1)',
               }}
             >
-              Read the Manifesto
+              See All Builds
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M7 17L17 7M17 7H7M17 7v10" />
               </svg>

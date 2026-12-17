@@ -10,6 +10,8 @@ import { SATHIAN_PERSON_SCHEMA } from '@/lib/site-identity'
 import { FollowSath } from '@/components/FollowSath'
 
 const GIFT_HREF = 'https://toothfairybank.com/?utm_source=sathian.ai&utm_medium=referral&utm_campaign=about'
+const SOLSCAN_MAINNET_HREF = 'https://solscan.io/account/FqCSNerRsjdxamLyiyTvqiGKZ4vnfYngLUuTKtSi7RTC'
+const GITHUB_PROFILE_HREF = 'https://github.com/SathianSrikrishnan'
 
 export const metadata: Metadata = {
   title: { absolute: 'About Sathian Srikrishnan | Founder, Tooth Fairy Bank' },
@@ -82,29 +84,68 @@ export default function AboutPage() {
             <p className="minimal-kicker">SATHIAN SRIKRISHNAN / FOUNDER + DAD / TORONTO</p>
             <h1>Hi, I&apos;m Sathian.</h1>
             <p className="about-lead">
-              I build the things I want for my own children, and make them good enough
-              for every family. Right now that&apos;s Tooth Fairy Bank, a real US Dollar
-              savings vault for kids.
+              The Toronto founder and dad building Tooth Fairy Bank on Solana.
+              Pure US dollar vaults for childhood milestones, with parent-held keys
+              and zero token speculation.
             </p>
             <div className="about-actions">
               <TrackedLink href={GIFT_HREF} event="gift_cta_clicked" placement="about_hero" className="about-button about-button--primary">
-                Give a Starter Vault · $49
+                Visit Tooth Fairy Bank
               </TrackedLink>
-              <TrackedLink href={PROOF.href} event="proof_opened" placement="about_hero" className="about-button">
-                Watch Proof
-              </TrackedLink>
+              <a href="#verify" className="about-button">
+                Verify my work
+              </a>
             </div>
           </div>
           <Image
-            className="about-hero__portrait"
-            src="/sathian-portrait.webp"
-            alt="Pencil portrait of Sathian Srikrishnan"
-            width={720}
+            className="about-hero__portrait about-hero__portrait--photo"
+            src="/village/performance-nov2/founder-film-poster.webp"
+            alt="Sathian Srikrishnan at his desk in Toronto with Proof of Growth and a Tooth Fairy Bank US dollar vault"
+            width={1280}
             height={720}
-            sizes="(max-width: 760px) 160px, 340px"
+            sizes="(max-width: 760px) 100vw, 420px"
             priority
           />
         </header>
+
+        <section id="verify" className="minimal-section minimal-container founder-proof-strip" aria-labelledby="about-verify">
+          <p className="minimal-kicker">PUBLIC RECEIPTS</p>
+          <h2 id="about-verify">Verify me in 15 seconds</h2>
+          <div className="founder-proof-grid">
+            <article className="founder-proof-card">
+              <p className="minimal-label">01 / LIVE PRODUCT</p>
+              <h3>Tooth Fairy Bank</h3>
+              <p>Pure US dollars (USDC), zero APY claims, and parent-controlled childhood vaults.</p>
+              <TrackedLink href={GIFT_HREF} event="gift_cta_clicked" placement="about_verify" className="minimal-text-link">
+                toothfairybank.com ↗
+              </TrackedLink>
+            </article>
+            <article className="founder-proof-card">
+              <p className="minimal-label">02 / ON-CHAIN</p>
+              <h3>Solana Mainnet program</h3>
+              <p>Deployed at FqCSNer...Si7RTC under a recorded 2-of-3 Squads multisig.</p>
+              <a href={SOLSCAN_MAINNET_HREF} target="_blank" rel="noopener noreferrer" className="minimal-text-link">
+                Inspect on Solscan ↗
+              </a>
+            </article>
+            <article className="founder-proof-card">
+              <p className="minimal-label">03 / PUBLIC CODE</p>
+              <h3>Open repositories</h3>
+              <p>Solana escrow contracts, sathian.ai, Solana Observatory, and hackathon builds.</p>
+              <a href={GITHUB_PROFILE_HREF} target="_blank" rel="noopener noreferrer" className="minimal-text-link">
+                GitHub ↗
+              </a>
+            </article>
+            <article className="founder-proof-card">
+              <p className="minimal-label">04 / ORIGIN FILM</p>
+              <h3>Proof of Growth</h3>
+              <p>Why this started at home in Toronto, told in seven short visual chapters.</p>
+              <TrackedLink href={PROOF.href} event="proof_opened" placement="about_verify" className="minimal-text-link">
+                proof.sathian.ai ↗
+              </TrackedLink>
+            </article>
+          </div>
+        </section>
 
         <div className="minimal-container"><FollowSath profiles title="How You Connect" /></div>
 
@@ -114,13 +155,17 @@ export default function AboutPage() {
             <div className="minimal-project-copy">
               <h3>Tooth Fairy Bank</h3>
               <p>
-                A child&apos;s Age-13 savings vault in real US Dollars ($0 monthly fees), led by
-                their parent and funded by their tribe. Start free with a $5 Starter Coin Envelope
-                or give the $49 Starter Vault with three $5 family Coin Envelopes and a free 6×4 Fridge Card.
+                A child&apos;s Age-13 savings vault in pure US Dollars (USDC) with $0 monthly fees,
+                led by their parent and funded by the family and friends who show up for them.
               </p>
-              <TrackedLink href="/tribe" event="tribe_opened" placement="about_tfn" className="minimal-text-link">
-                Claim your free $5 envelope
-              </TrackedLink>
+              <div className="minimal-tfn-links">
+                <TrackedLink href={GIFT_HREF} event="gift_cta_clicked" placement="about_tfn" className="minimal-text-link">
+                  Visit Tooth Fairy Bank
+                </TrackedLink>
+                <TrackedLink href="/tribe" event="tribe_opened" placement="about_tfn" className="minimal-text-link">
+                  Claim your free $5 envelope
+                </TrackedLink>
+              </div>
             </div>
             <TrackedLink href={GIFT_HREF} event="gift_cta_clicked" placement="about_tfn_image" className="minimal-project-media">
               <Image

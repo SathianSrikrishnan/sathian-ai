@@ -1,15 +1,9 @@
 // Server component: static homepage markup is not hydrated. Only the nav and
-// the tracked links and small artwork carousels ship as client islands.
+// the tracked links ship as client islands.
 import Image from 'next/image'
-import { QuestionArtwork } from '@/components/home/QuestionArtwork'
-import { HomeHeroCarousel } from '@/components/home/HomeHeroCarousel'
-import { ArtworkCarousel } from '@/components/home/ArtworkCarousel'
-import { HOME_QUESTION_SLIDES } from '@/content/home-hero-slides'
-import artworkStyles from '@/components/home/HomeHeroCarousel.module.css'
 import { FollowSath } from '@/components/FollowSath'
 import Link from 'next/link'
 
-import { NetworkBenefits } from '@/components/NetworkBenefits'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteNav } from '@/components/SiteNav'
 import { TrackedAnchor, TrackedLink } from '@/components/home/TrackedLinks'
@@ -22,6 +16,9 @@ import { toothFairySocialLinks } from '@/lib/social-links'
 import { LATEST_WRITING } from '@/content/latest-writing'
 
 const HOME_GIFT_HREF = 'https://toothfairybank.com/?utm_source=sathian.ai&utm_medium=referral&utm_campaign=home'
+const VERIFY_GIFT_HREF = 'https://toothfairybank.com/?utm_source=sathian.ai&utm_medium=referral&utm_campaign=verify'
+const SOLSCAN_MAINNET_HREF = 'https://solscan.io/account/FqCSNerRsjdxamLyiyTvqiGKZ4vnfYngLUuTKtSi7RTC'
+const GITHUB_PROFILE_HREF = 'https://github.com/SathianSrikrishnan'
 
 export interface HomeWriting {
   title: string
@@ -73,18 +70,75 @@ export function HomeClient({ writings }: HomeClientProps) {
         <header className="minimal-home-hero minimal-container tribe-home-hero">
           <div>
             <p className="minimal-kicker minimal-home-identity"><span className="minimal-home-identity__part">SATHIAN SRIKRISHNAN</span><span className="minimal-home-identity__part">FOUNDER + DAD</span><span className="minimal-home-identity__part">TORONTO</span></p>
-            <h1>Bring the Tooth Fairy to Your Child’s Tribe</h1>
-            <p className="minimal-home-mission">I build for my children, and families like ours.</p>
-            <NetworkBenefits />
-            <p>Parents choose the tribe and control the pure US Dollar vault.</p>
+            <h1>The Toronto founder and dad building Tooth Fairy Bank on Solana.</h1>
+            <p className="minimal-home-mission">Pure US dollar vaults for childhood milestones.</p>
             <div className="about-actions">
-              <TrackedLink href="/tribe" event="tribe_opened" properties={{ placement: 'homepage_hero' }} className="about-button about-button--primary">Claim your free $5 envelope</TrackedLink>
-              <Link href="/about" prefetch={false} className="about-button">Meet Sathian</Link>
+              <TrackedAnchor
+                href={HOME_GIFT_HREF}
+                carryAdClick
+                event="gift_cta_clicked"
+                properties={{ placement: 'homepage_hero' }}
+                className="about-button about-button--primary"
+              >
+                Visit Tooth Fairy Bank
+              </TrackedAnchor>
+              <a href="#verify" className="about-button">Verify my work</a>
             </div>
-            <p className="first20-note">Start free ($0) with a $5 Starter Coin Envelope ($1 Child Vault + $2 Parent + $2 Giver) in real US Dollars - works in iMessage, WhatsApp or SMS.</p>
           </div>
-          <HomeHeroCarousel />
+          <figure className="founder-hero-media">
+            <Image
+              src="/village/performance-nov2/founder-film-poster.webp"
+              alt="Sathian Srikrishnan at his desk in Toronto with Proof of Growth and a Tooth Fairy Bank US dollar vault"
+              width={1280}
+              height={720}
+              sizes="(max-width: 760px) 100vw, 520px"
+              priority
+            />
+          </figure>
         </header>
+
+        <section id="verify" className="minimal-section minimal-container founder-proof-strip" aria-labelledby="verify-heading">
+          <p className="minimal-kicker">PUBLIC RECEIPTS</p>
+          <h2 id="verify-heading">Verify me in 15 seconds</h2>
+          <div className="founder-proof-grid">
+            <article className="founder-proof-card">
+              <p className="minimal-label">01 / REAL FOUNDER</p>
+              <h3>Toronto operator, public track record</h3>
+              <p>Former co-founder and CEO of King &amp; Bay. Shipping in the open under his own name and face.</p>
+              <Link href="/about" prefetch={false} className="minimal-text-link">Meet Sathian</Link>
+            </article>
+            <article className="founder-proof-card">
+              <p className="minimal-label">02 / LIVE PRODUCT</p>
+              <h3>No token. No APY. Pure US dollars.</h3>
+              <p>Parent-controlled USDC vaults for real childhood milestones, live at Tooth Fairy Bank.</p>
+              <TrackedAnchor
+                href={VERIFY_GIFT_HREF}
+                carryAdClick
+                event="gift_cta_clicked"
+                properties={{ placement: 'homepage_verify' }}
+                className="minimal-text-link"
+              >
+                toothfairybank.com ↗
+              </TrackedAnchor>
+            </article>
+            <article className="founder-proof-card">
+              <p className="minimal-label">03 / ON-CHAIN</p>
+              <h3>Solana Mainnet &amp; multisig</h3>
+              <p>Live Solana program FqCSNer...Si7RTC governed by a 2-of-3 Squads multisig.</p>
+              <a href={SOLSCAN_MAINNET_HREF} target="_blank" rel="noopener noreferrer" className="minimal-text-link">
+                Inspect on Solscan ↗
+              </a>
+            </article>
+            <article className="founder-proof-card">
+              <p className="minimal-label">04 / PUBLIC CODE</p>
+              <h3>Open repos &amp; shipped builds</h3>
+              <p>Escrow contracts, this site, Solana Observatory, and documented Toronto hackathon builds.</p>
+              <a href={GITHUB_PROFILE_HREF} target="_blank" rel="noopener noreferrer" className="minimal-text-link">
+                GitHub ↗
+              </a>
+            </article>
+          </div>
+        </section>
 
         <section id="agent" className="minimal-agent-section minimal-container" aria-label="Ask Sathian's site agent">
           <div className="minimal-agent-frame relaunch-agent-host">
@@ -93,16 +147,6 @@ export function HomeClient({ writings }: HomeClientProps) {
           <p className="minimal-agent-note">
             Answers come from reviewed public context. Notes can be routed to Sathian. Please do not send secrets.
           </p>
-        </section>
-
-        <section className="minimal-section minimal-container founder-quick-questions" aria-label="Who, what, where, when and why">
-          <div className="founder-question-row">
-            <article className={artworkStyles.card}><QuestionArtwork src="/village/review-oct31/who-dad.webp" alt="Illustration of Sathian drawing at a table" /><details><summary><span className="founder-question-title">Who I am.</span><span className="founder-question-prompt" aria-hidden="true">+</span></summary><p>A dad and builder in Toronto. <Link href="/about">My story</Link>.</p></details></article>
-            <article className={artworkStyles.card}><QuestionArtwork src="/village/review-oct31/what-gift.webp" alt="Illustration of Tanda with a printed Proof, a piggy bank and digital wallet" /><details><summary><span className="founder-question-title">What I build.</span><span className="founder-question-prompt" aria-hidden="true">+</span></summary><p>A keepsake, a pure US Dollar vault and a parent-led tribe. <Link href="/tribe">Claim your free $5 envelope</Link>.</p></details></article>
-            <article className={artworkStyles.card}><ArtworkCarousel slides={HOME_QUESTION_SLIDES.where} label="Where to begin" sizes="(max-width: 760px) 44vw, 210px" /><details><summary><span className="founder-question-title">Where to begin.</span><span className="founder-question-prompt" aria-hidden="true">+</span></summary><p>Free stories and simple lessons. <Link href="/learn">Learn with Tanda</Link>.</p></details></article>
-            <article className={artworkStyles.card}><ArtworkCarousel slides={HOME_QUESTION_SLIDES.when} label="When to start" sizes="(max-width: 760px) 44vw, 210px" /><details><summary><span className="founder-question-title">When to start.</span><span className="founder-question-prompt" aria-hidden="true">+</span></summary><p>A lost tooth, a birthday, a small milestone. <Link href="/tribe#ask">Claim your free $5 envelope</Link>.</p></details></article>
-            <article className={artworkStyles.card}><ArtworkCarousel slides={HOME_QUESTION_SLIDES.why} label="Why it matters" sizes="(max-width: 760px) 44vw, 210px" /><details><summary><span className="founder-question-title">Why it matters.</span><span className="founder-question-prompt" aria-hidden="true">+</span></summary><p>Keep their art. Bring their people closer. <a href="https://proof.sathian.ai/">Watch the story</a>.</p></details></article>
-          </div>
         </section>
 
         <section className="minimal-section minimal-container" aria-labelledby="building-now">
@@ -125,15 +169,25 @@ export function HomeClient({ writings }: HomeClientProps) {
                   {index !== 0 && <h3>{project.name}</h3>}
                   <p>{project.description}</p>
                   {index === 0 ? (
-                    <TrackedAnchor
-                      href={HOME_GIFT_HREF}
-                      className="minimal-text-link"
-                      carryAdClick
-                      event="gift_cta_clicked"
-                      properties={{ placement: 'homepage_tfn' }}
-                    >
-                      Give a child their first US Dollar vault
-                    </TrackedAnchor>
+                    <div className="minimal-tfn-links">
+                      <TrackedAnchor
+                        href={HOME_GIFT_HREF}
+                        className="minimal-text-link"
+                        carryAdClick
+                        event="gift_cta_clicked"
+                        properties={{ placement: 'homepage_tfn' }}
+                      >
+                        Give a child their first US Dollar vault
+                      </TrackedAnchor>
+                      <TrackedLink
+                        href="/tribe"
+                        event="tribe_opened"
+                        properties={{ placement: 'homepage_tfn' }}
+                        className="minimal-text-link"
+                      >
+                        Claim your free $5 envelope
+                      </TrackedLink>
+                    </div>
                   ) : (
                     <a href={project.href} target="_blank" rel="noopener noreferrer" className="minimal-text-link">
                       {project.cta}
