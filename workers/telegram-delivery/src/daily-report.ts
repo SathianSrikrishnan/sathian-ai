@@ -50,6 +50,39 @@ export interface WebsiteTrafficMetrics {
   topPages: TrafficPageEntry[]
 }
 
+export interface MonthlyOperationalMetrics {
+  siteSessions: number
+  widgetViews: number
+  completedTurns: number
+  intakes: number
+  replyEnabledIntakes: number
+  modelErrors: number
+}
+
+export interface MonthlyTrafficMetrics {
+  users28: number
+  returningUsers28: number
+  sessions28: number
+  engagedSessions28: number
+  avgEngagedSeconds28: number
+  previousUsers28: number
+  previousEngagedSessions28: number
+  topSources: TrafficSourceEntry[]
+  topLocations: TrafficLocationEntry[]
+  topPages: TrafficPageEntry[]
+  conversions: {
+    giftCtaClicks: number
+    tribeOpens: number
+    tribeRequests: number
+    proofOpens: number
+    learnOpens: number
+    writingOpens: number
+    agentQuestions: number
+    agentNotes: number
+    socialClicks: number
+  }
+}
+
 interface DailyReportDependencies {
   scheduledAt: Date
   getMetrics: (since: Date, until: Date) => Promise<DailyReportMetrics>
@@ -70,6 +103,10 @@ function torontoParts(date: Date): Record<string, string> {
 
 export function isTorontoDigestTime(date: Date): boolean {
   return torontoParts(date).hour === '08'
+}
+
+export function isTorontoFirstOfMonth(date: Date): boolean {
+  return torontoParts(date).day === '01'
 }
 
 function escapeHtml(value: string): string {
@@ -189,4 +226,58 @@ export async function processDailyReport(
     websiteTraffic,
   ))
   return { status: 'sent' }
+}
+
+export function buildMonthlyReportMessage(
+  ops: MonthlyOperationalMetrics,
+  windowEndsAt: Date,
+  traffic: MonthlyTrafficMetrics | null,
+  isPreview = false,
+): TelegramIntakeMessage {
+  const parts = torontoParts(windowEndsAt)
+  const dateLabel = `${parts.year}-${parts.month}-${parts.day}`
+  const subtitle = isPreview
+    ? `${dateLabel} · live 28-day preview (real data through today)`
+    : `${dateLabel} · 28 complete days (real data)`
+
+  return {
+    text: [
+      '<b>Sathian.ai monthly scorecard</b>',
+      subtitle,
+      '',
+      ...(traffic ? [
+        '<b>1. Real human reach (GA4 · 28d)</b>',
+        `<b>Engaged visits:</b> ${traffic.engagedSessions28} / ${traffic.sessions28} (${percentage(traffic.engagedSessions28, traffic.sessions28)}) · <b>vs prior 28d:</b> ${periodChange(traffic.engagedSessions28, traffic.previousEngagedSessions28)}`,
+        `<b>Active users:</b> ${traffic.users28} (${periodChange(traffic.users28, traffic.previousUsers28)}) · <b>Returning:</b> ${traffic.returningUsers28} · <b>Avg read:</b> ${formatDuration(traffic.avgEngagedSeconds28)}`,
+        '',
+        '<b>2. Trust &amp; conversion actions (28d)</b>',
+        `• Tooth Fairy Bank clicks: ${traffic.conversions.giftCtaClicks}`,
+        `• Free $5 envelope opens / requests: ${traffic.conversions.tribeOpens} / ${traffic.conversions.tribeRequests}`,
+        `• Proof / Learn / Writing clicks: ${traffic.conversions.proofOpens} / ${traffic.conversions.learnOpens} / ${traffic.conversions.writingOpens}`,
+        `• Social clicks: ${traffic.conversions.socialClicks} · Chat opens: ${ops.widgetViews} · Notes left: ${ops.intakes} (reply-enabled: ${ops.replyEnabledIntakes})`,
+        '',
+        '<b>3. Where real visitors came from (28d)</b>',
+        ...(traffic.topSources.length > 0
+          ? traffic.topSources.map((entry) => `• ${escapeHtml(entry.sourceMedium)} · ${entry.engagedSessions} engaged (${entry.sessions} total)`)
+          : ['• No engaged referrals yet']),
+        '',
+        '<b>4. Top locations (engaged · 28d)</b>',
+        ...(traffic.topLocations.length > 0
+          ? traffic.topLocations.map((entry) => `• ${escapeHtml(entry.label)} · ${entry.engagedSessions} engaged`)
+          : ['• No engaged locations yet']),
+        '',
+        '<b>5. Top pages actually read (28d)</b>',
+        ...(traffic.topPages.length > 0
+          ? traffic.topPages.map((entry) => `• ${escapeHtml(entry.path)} · ${entry.engagedSessions} engaged · ${formatDuration(entry.avgEngagedSeconds)} avg`)
+          : ['• No engaged page reads yet']),
+        '',
+        `<i>Hostname: sathian.ai · 28d site sessions: ${ops.siteSessions} · model errors: ${ops.modelErrors} · Watch replays in PostHog ($host = sathian.ai).</i>`,
+      ] : [
+        '<b>Monthly visitor intelligence:</b> temporarily unavailable',
+        `<b>28d Supabase counts:</b> sessions ${ops.siteSessions} · chat opens ${ops.widgetViews} · notes ${ops.intakes} · errors ${ops.modelErrors}`,
+      ]),
+    ].join('\n'),
+    parseMode: 'HTML',
+    disableWebPagePreview: true,
+  }
 }

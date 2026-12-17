@@ -7,11 +7,17 @@ import {
   type DeliveryRepository,
 } from './delivery'
 import {
+  buildDailyReportMessage,
+  buildMonthlyReportMessage,
+  isTorontoDigestTime,
+  isTorontoFirstOfMonth,
   processDailyReport,
   type DailyReportMetrics,
+  type MonthlyOperationalMetrics,
 } from './daily-report'
 import {
   getGoogleAccessToken,
+  getSathianMonthlyTraffic,
   getSathianWebsiteTraffic,
   parseServiceAccountJson,
 } from './website-analytics'
@@ -234,6 +240,98 @@ async function getDailyReportMetrics(
   }
 }
 
+async function countSupabaseRows(
+  env: Env,
+  table: string,
+  queryString: string,
+): Promise<number> {
+  const url = new URL(`/rest/v1/${table}?${queryString}`, env.SUPABASE_URL)
+  if (url.protocol !== 'https:') throw new Error('SUPABASE_URL must use HTTPS')
+  const response = await fetch(url.toString(), {
+    method: 'HEAD',
+    headers: {
+      apikey: env.SUPABASE_SERVICE_ROLE_KEY,
+      authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+      prefer: 'count=exact',
+    },
+  })
+  if (!response.ok) return 0
+  const range = response.headers.get('content-range') ?? ''
+  const total = Number(range.split('/').pop() ?? 0)
+  return Number.isFinite(total) ? total : 0
+}
+
+async function getMonthlyOperationalMetrics(
+  env: Env,
+  since: Date,
+): Promise<MonthlyOperationalMetrics> {
+  const sinceParam = encodeURIComponent(since.toISOString())
+  const [siteSessions, widgetViews, completedTurns, intakes, replyEnabledIntakes, modelErrors] = await Promise.all([
+    countSupabaseRows(env, 'audit_events', `event_type=eq.site_session_started&created_at=gte.${sinceParam}`),
+    countSupabaseRows(env, 'audit_events', `event_type=eq.agent_widget_viewed&created_at=gte.${sinceParam}`),
+    countSupabaseRows(env, 'audit_events', `event_type=eq.agent_turn_completed&created_at=gte.${sinceParam}`),
+    countSupabaseRows(env, 'agent_intakes', `created_at=gte.${sinceParam}`),
+    countSupabaseRows(env, 'agent_intakes', `reply_email=not.is.null&created_at=gte.${sinceParam}`),
+    countSupabaseRows(env, 'audit_events', `event_type=eq.agent_answer_model_failed&created_at=gte.${sinceParam}`),
+  ])
+  return {
+    siteSessions,
+    widgetViews,
+    completedTurns,
+    intakes,
+    replyEnabledIntakes,
+    modelErrors,
+  }
+}
+
+async function hasPreviewAlreadySent(env: Env, token: string): Promise<boolean> {
+  const url = new URL(
+    '/rest/v1/audit_events?event_type=eq.telegram_report_preview_sent&select=details&order=created_at.desc&limit=10',
+    env.SUPABASE_URL,
+  )
+  const response = await fetch(url.toString(), {
+    headers: {
+      apikey: env.SUPABASE_SERVICE_ROLE_KEY,
+      authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+    },
+  })
+  if (!response.ok) return true
+  const rows = await response.json<Array<{ details?: { token?: string } }>>()
+  return Array.isArray(rows) && rows.some((row) => row.details?.token === token)
+}
+
+async function recordPreviewSent(
+  env: Env,
+  token: string,
+  dailyMessageId: number,
+  monthlyMessageId: number,
+): Promise<void> {
+  const url = new URL('/rest/v1/audit_events', env.SUPABASE_URL)
+  await fetch(url.toString(), {
+    method: 'POST',
+    headers: {
+      apikey: env.SUPABASE_SERVICE_ROLE_KEY,
+      authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+      'content-type': 'application/json',
+      prefer: 'return=minimal',
+    },
+    body: JSON.stringify({
+      actor_type: 'service',
+      event_type: 'telegram_report_preview_sent',
+      details: {
+        token,
+        daily_message_id: dailyMessageId,
+        monthly_message_id: monthlyMessageId,
+      },
+    }),
+  })
+}
+
+async function getGoogleToken(env: Env): Promise<string> {
+  const credential = parseServiceAccountJson(env.GA_SERVICE_ACCOUNT_JSON)
+  return getGoogleAccessToken(credential.email, credential.privateKey)
+}
+
 function telegramSender(env: Env) {
   const topicId = Number(env.TELEGRAM_TOPIC_ID)
 
@@ -267,19 +365,57 @@ export default {
     _context: ExecutionContext,
   ): Promise<void> {
     const sendMessage = telegramSender(env)
+    const scheduledAt = new Date(controller.scheduledTime)
+
     if (controller.cron === '0 12 * * *' || controller.cron === '0 13 * * *') {
       const report = await processDailyReport({
-        scheduledAt: new Date(controller.scheduledTime),
+        scheduledAt,
         getMetrics: (since, until) => getDailyReportMetrics(env, since, until),
         getWebsiteTraffic: async () => {
-          const credential = parseServiceAccountJson(env.GA_SERVICE_ACCOUNT_JSON)
-          const accessToken = await getGoogleAccessToken(credential.email, credential.privateKey)
+          const accessToken = await getGoogleToken(env)
           return getSathianWebsiteTraffic(env.SATHIAN_GA4_PROPERTY_ID, accessToken)
         },
         sendMessage,
       })
       console.log(JSON.stringify({ event: 'telegram_daily_report', status: report.status }))
+
+      if (isTorontoDigestTime(scheduledAt) && isTorontoFirstOfMonth(scheduledAt)) {
+        const since28 = new Date(scheduledAt.getTime() - 28 * 24 * 60 * 60 * 1000)
+        const [ops, monthlyTraffic] = await Promise.all([
+          getMonthlyOperationalMetrics(env, since28),
+          getGoogleToken(env)
+            .then((token) => getSathianMonthlyTraffic(env.SATHIAN_GA4_PROPERTY_ID, token))
+            .catch(() => null),
+        ])
+        await sendMessage(buildMonthlyReportMessage(ops, scheduledAt, monthlyTraffic, false))
+        console.log(JSON.stringify({ event: 'telegram_monthly_report', status: 'sent' }))
+      }
       return
+    }
+
+    const previewToken = env.PREVIEW_REPORT_TOKEN?.trim()
+    if (previewToken && !(await hasPreviewAlreadySent(env, previewToken))) {
+      const since24h = new Date(scheduledAt.getTime() - 24 * 60 * 60 * 1000)
+      const since28d = new Date(scheduledAt.getTime() - 28 * 24 * 60 * 60 * 1000)
+      const accessToken = await getGoogleToken(env).catch(() => null)
+      const [dailyOps, dailyTraffic, monthlyOps, monthlyTraffic] = await Promise.all([
+        getDailyReportMetrics(env, since24h, scheduledAt),
+        accessToken
+          ? getSathianWebsiteTraffic(env.SATHIAN_GA4_PROPERTY_ID, accessToken).catch(() => null)
+          : Promise.resolve(null),
+        getMonthlyOperationalMetrics(env, since28d),
+        accessToken
+          ? getSathianMonthlyTraffic(env.SATHIAN_GA4_PROPERTY_ID, accessToken).catch(() => null)
+          : Promise.resolve(null),
+      ])
+      const dailySent = await sendMessage(buildDailyReportMessage(dailyOps, scheduledAt, dailyTraffic))
+      const monthlySent = await sendMessage(buildMonthlyReportMessage(monthlyOps, scheduledAt, monthlyTraffic, true))
+      await recordPreviewSent(env, previewToken, dailySent.messageId, monthlySent.messageId)
+      console.log(JSON.stringify({
+        event: 'telegram_report_preview_sent',
+        dailyMessageId: dailySent.messageId,
+        monthlyMessageId: monthlySent.messageId,
+      }))
     }
 
     const workerId = `telegram:${crypto.randomUUID()}`

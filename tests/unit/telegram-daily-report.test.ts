@@ -3,9 +3,13 @@ import { describe, expect, it, vi } from 'vitest'
 
 import {
   buildDailyReportMessage,
+  buildMonthlyReportMessage,
   isTorontoDigestTime,
+  isTorontoFirstOfMonth,
   processDailyReport,
   type DailyReportMetrics,
+  type MonthlyOperationalMetrics,
+  type MonthlyTrafficMetrics,
   type WebsiteTrafficMetrics,
 } from '../../workers/telegram-delivery/src/daily-report'
 
@@ -176,5 +180,51 @@ describe('private Telegram daily front-door report', () => {
     expect(workerConfig).toContain('GA_SERVICE_ACCOUNT_JSON')
     expect(workerConfig).not.toContain('TOOTH_FAIRY_GA4_PROPERTY_ID')
     expect(workerConfig).not.toContain('HOMELAND_GA4_PROPERTY_ID')
+  })
+
+  it('builds a real-data 28-day monthly scorecard with conversion actions', () => {
+    expect(isTorontoFirstOfMonth(new Date('2027-01-01T13:00:00.000Z'))).toBe(true)
+    expect(isTorontoFirstOfMonth(new Date('2026-12-17T13:00:00.000Z'))).toBe(false)
+
+    const ops: MonthlyOperationalMetrics = {
+      siteSessions: 140,
+      widgetViews: 6,
+      completedTurns: 9,
+      intakes: 2,
+      replyEnabledIntakes: 2,
+      modelErrors: 0,
+    }
+    const monthly: MonthlyTrafficMetrics = {
+      users28: 84,
+      returningUsers28: 19,
+      sessions28: 120,
+      engagedSessions28: 62,
+      avgEngagedSeconds28: 106,
+      previousUsers28: 60,
+      previousEngagedSessions28: 40,
+      topSources: [{ sourceMedium: 'google / organic', engagedSessions: 21, sessions: 25 }],
+      topLocations: [{ label: 'Toronto, Canada', engagedSessions: 30, sessions: 38 }],
+      topPages: [{ path: '/about', engagedSessions: 24, sessions: 30, avgEngagedSeconds: 115 }],
+      conversions: {
+        giftCtaClicks: 14,
+        tribeOpens: 9,
+        tribeRequests: 3,
+        proofOpens: 7,
+        learnOpens: 5,
+        writingOpens: 11,
+        agentQuestions: 4,
+        agentNotes: 2,
+        socialClicks: 8,
+      },
+    }
+
+    const msg = buildMonthlyReportMessage(ops, new Date('2026-12-17T20:00:00.000Z'), monthly, true)
+    expect(msg.text).toContain('Sathian.ai monthly scorecard')
+    expect(msg.text).toContain('live 28-day preview')
+    expect(msg.text).toContain('Engaged visits:</b> 62 / 120 (52%)')
+    expect(msg.text).toContain('Tooth Fairy Bank clicks: 14')
+    expect(msg.text).toContain('Free $5 envelope opens / requests: 9 / 3')
+    expect(msg.text).toContain('Toronto, Canada · 30 engaged')
+    expect(msg.text).toContain('/about · 24 engaged · 1m 55s avg')
   })
 })

@@ -9,6 +9,7 @@ interface __BaseEnv_Env {
 	TELEGRAM_CHAT_ID: string;
 	TELEGRAM_TOPIC_ID: string;
 	GA_SERVICE_ACCOUNT_JSON: string;
+	PREVIEW_REPORT_TOKEN?: string;
 }
 declare namespace Cloudflare {
 	interface GlobalProps {

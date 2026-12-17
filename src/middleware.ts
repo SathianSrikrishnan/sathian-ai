@@ -78,6 +78,15 @@ export async function middleware(request: NextRequest) {
     }
   }
 
+  // Retire all legacy /api/toothfairy/* endpoints on sathian.ai (Tooth Fairy Bank
+  // runs as its own separate deployment at https://toothfairybank.com).
+  if (pathname.startsWith('/api/toothfairy/')) {
+    return NextResponse.json(
+      { error: 'This legacy endpoint has been retired. Tooth Fairy Bank runs at https://toothfairybank.com.' },
+      { status: 410, headers: { 'Cache-Control': 'no-store' } },
+    )
+  }
+
   // ── Supabase session refresh for TFN app + API routes ──
   // Captures the response so auth cookies propagate through domain rewrites.
   const isTfnApp = pathname.startsWith('/toothfairy/app') || pathname.startsWith('/app/')

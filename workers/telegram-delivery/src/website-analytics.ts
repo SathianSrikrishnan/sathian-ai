@@ -1,4 +1,4 @@
-import type { WebsiteTrafficMetrics } from './daily-report'
+import type { MonthlyTrafficMetrics, WebsiteTrafficMetrics } from './daily-report'
 
 const GOOGLE_TOKEN_ENDPOINT = 'https://oauth2.googleapis.com/token'
 
@@ -14,7 +14,8 @@ export interface AnalyticsBatchResponse {
 interface AnalyticsFilterExpression {
   filter?: {
     fieldName: string
-    stringFilter: { matchType: 'EXACT'; value: string; caseSensitive?: boolean }
+    stringFilter?: { matchType: 'EXACT'; value: string; caseSensitive?: boolean }
+    inListFilter?: { values: string[]; caseSensitive?: boolean }
   }
   andGroup?: { expressions: AnalyticsFilterExpression[] }
 }
@@ -364,4 +365,225 @@ export async function getSathianWebsiteTraffic(
   const payload: unknown = await response.json()
   if (!isAnalyticsBatchResponse(payload)) throw new Error('GA4 returned an invalid report contract')
   return parseSathianAnalyticsResponse(payload)
+}
+
+const MONTHLY_TRUST_EVENTS = [
+  'gift_cta_clicked',
+  'tribe_opened',
+  'tribe_requested',
+  'proof_opened',
+  'learn_opened',
+  'writing_opened',
+  'agent_question_submitted',
+  'agent_note_sent',
+  'tfn_social_opened',
+]
+
+export function buildSathianMonthlyAnalyticsRequests(): AnalyticsRequest[] {
+  const complete28 = [{ startDate: '29daysAgo', endDate: '2daysAgo' }]
+  const productionHostname = exactDimension('hostName', 'sathian.ai')
+  return [
+    {
+      metrics: [
+        metric('activeUsers'),
+        metric('newUsers'),
+        metric('sessions'),
+        metric('engagedSessions'),
+        metric('userEngagementDuration'),
+      ],
+      dateRanges: [
+        { startDate: '29daysAgo', endDate: '2daysAgo', name: 'current28' },
+        { startDate: '57daysAgo', endDate: '30daysAgo', name: 'previous28' },
+      ],
+      dimensionFilter: productionHostname,
+    },
+    {
+      dimensions: [dimension('sessionSource'), dimension('sessionMedium')],
+      metrics: [metric('engagedSessions'), metric('sessions')],
+      dateRanges: complete28,
+      orderBys: [descendingMetric('engagedSessions'), descendingMetric('sessions')],
+      limit: '10',
+      dimensionFilter: productionHostname,
+    },
+    {
+      dimensions: [dimension('landingPagePlusQueryString')],
+      metrics: [metric('engagedSessions'), metric('sessions'), metric('userEngagementDuration')],
+      dateRanges: complete28,
+      orderBys: [descendingMetric('engagedSessions'), descendingMetric('sessions')],
+      limit: '15',
+      dimensionFilter: productionHostname,
+    },
+    {
+      dimensions: [dimension('country'), dimension('city')],
+      metrics: [metric('engagedSessions'), metric('sessions')],
+      dateRanges: complete28,
+      orderBys: [descendingMetric('engagedSessions'), descendingMetric('sessions')],
+      limit: '10',
+      dimensionFilter: productionHostname,
+    },
+    {
+      dimensions: [dimension('eventName')],
+      metrics: [metric('eventCount')],
+      dateRanges: complete28,
+      dimensionFilter: {
+        andGroup: {
+          expressions: [
+            productionHostname,
+            {
+              filter: {
+                fieldName: 'eventName',
+                inListFilter: { values: MONTHLY_TRUST_EVENTS, caseSensitive: false },
+              },
+            },
+          ],
+        },
+      },
+    },
+  ]
+}
+
+export function parseSathianMonthlyResponse(
+  payload: AnalyticsBatchResponse,
+): MonthlyTrafficMetrics {
+  const reports = payload.reports ?? []
+  const windows = new Map<string, {
+    users: number
+    newUsers: number
+    sessions: number
+    engagedSessions: number
+    engagementSeconds: number
+  }>()
+  for (const row of reports[0]?.rows ?? []) {
+    const name = row.dimensionValues?.[0]?.value
+    if (!name) continue
+    windows.set(name, {
+      users: numberAt(row.metricValues, 0),
+      newUsers: numberAt(row.metricValues, 1),
+      sessions: numberAt(row.metricValues, 2),
+      engagedSessions: numberAt(row.metricValues, 3),
+      engagementSeconds: numberAt(row.metricValues, 4),
+    })
+  }
+
+  const topSources = (reports[1]?.rows ?? [])
+    .map((row) => ({
+      source: (row.dimensionValues?.[0]?.value ?? '').trim(),
+      medium: (row.dimensionValues?.[1]?.value ?? '').trim(),
+      engagedSessions: numberAt(row.metricValues, 0),
+      sessions: numberAt(row.metricValues, 1),
+    }))
+    .filter((row) => row.engagedSessions > 0 && (row.source !== '' || row.medium !== ''))
+    .slice(0, 5)
+    .map((row) => ({
+      sourceMedium: formatSourceLabel(row.source, row.medium),
+      engagedSessions: row.engagedSessions,
+      sessions: row.sessions,
+    }))
+
+  const pageBuckets = new Map<string, {
+    engagedSessions: number
+    sessions: number
+    engagementSeconds: number
+  }>()
+  for (const row of reports[2]?.rows ?? []) {
+    const rawPath = (row.dimensionValues?.[0]?.value ?? '').trim()
+    if (!rawPath || rawPath === '(not set)') continue
+    const cleanPath = (rawPath.split('?', 1)[0] || '/').slice(0, 200)
+    const existing = pageBuckets.get(cleanPath) ?? {
+      engagedSessions: 0,
+      sessions: 0,
+      engagementSeconds: 0,
+    }
+    existing.engagedSessions += numberAt(row.metricValues, 0)
+    existing.sessions += numberAt(row.metricValues, 1)
+    existing.engagementSeconds += numberAt(row.metricValues, 2)
+    pageBuckets.set(cleanPath, existing)
+  }
+
+  const topPages = Array.from(pageBuckets.entries())
+    .sort((a, b) => (
+      b[1].engagedSessions - a[1].engagedSessions
+      || b[1].sessions - a[1].sessions
+    ))
+    .filter(([, stats]) => stats.engagedSessions > 0)
+    .slice(0, 5)
+    .map(([path, stats]) => ({
+      path,
+      engagedSessions: stats.engagedSessions,
+      sessions: stats.sessions,
+      avgEngagedSeconds: stats.engagedSessions > 0
+        ? Math.round(stats.engagementSeconds / stats.engagedSessions)
+        : 0,
+    }))
+
+  const topLocations = (reports[3]?.rows ?? [])
+    .map((row) => {
+      const country = cleanLabel(row.dimensionValues?.[0]?.value)
+      const city = cleanLabel(row.dimensionValues?.[1]?.value)
+      const engagedSessions = numberAt(row.metricValues, 0)
+      const sessions = numberAt(row.metricValues, 1)
+      const label = city && country ? `${city}, ${country}` : (country || city)
+      return { label: label.slice(0, 120), engagedSessions, sessions }
+    })
+    .filter((row) => row.engagedSessions > 0 && row.label !== '')
+    .slice(0, 5)
+
+  const eventCounts: Record<string, number> = {}
+  for (const row of reports[4]?.rows ?? []) {
+    const eventName = (row.dimensionValues?.[0]?.value ?? '').trim()
+    if (eventName) eventCounts[eventName] = numberAt(row.metricValues, 0)
+  }
+
+  const empty = { users: 0, newUsers: 0, sessions: 0, engagedSessions: 0, engagementSeconds: 0 }
+  const current28 = windows.get('current28') ?? empty
+  const previous28 = windows.get('previous28') ?? empty
+
+  return {
+    users28: current28.users,
+    returningUsers28: Math.max(0, current28.users - current28.newUsers),
+    sessions28: current28.sessions,
+    engagedSessions28: current28.engagedSessions,
+    avgEngagedSeconds28: current28.engagedSessions > 0
+      ? Math.round(current28.engagementSeconds / current28.engagedSessions)
+      : 0,
+    previousUsers28: previous28.users,
+    previousEngagedSessions28: previous28.engagedSessions,
+    topSources,
+    topLocations,
+    topPages,
+    conversions: {
+      giftCtaClicks: eventCounts.gift_cta_clicked ?? 0,
+      tribeOpens: eventCounts.tribe_opened ?? 0,
+      tribeRequests: eventCounts.tribe_requested ?? 0,
+      proofOpens: eventCounts.proof_opened ?? 0,
+      learnOpens: eventCounts.learn_opened ?? 0,
+      writingOpens: eventCounts.writing_opened ?? 0,
+      agentQuestions: eventCounts.agent_question_submitted ?? 0,
+      agentNotes: eventCounts.agent_note_sent ?? 0,
+      socialClicks: eventCounts.tfn_social_opened ?? 0,
+    },
+  }
+}
+
+export async function getSathianMonthlyTraffic(
+  propertyId: string,
+  accessToken: string,
+  request: typeof fetch = fetch,
+): Promise<MonthlyTrafficMetrics> {
+  if (!/^\d{6,20}$/.test(propertyId)) throw new Error('Invalid GA4 property identifier')
+  const response = await request(
+    `https://analyticsdata.googleapis.com/v1beta/properties/${propertyId}:batchRunReports`,
+    {
+      method: 'POST',
+      headers: {
+        authorization: `Bearer ${accessToken}`,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({ requests: buildSathianMonthlyAnalyticsRequests() }),
+    },
+  )
+  if (!response.ok) throw new Error(`GA4 monthly query failed (${response.status})`)
+  const payload: unknown = await response.json()
+  if (!isAnalyticsBatchResponse(payload)) throw new Error('GA4 returned an invalid monthly contract')
+  return parseSathianMonthlyResponse(payload)
 }

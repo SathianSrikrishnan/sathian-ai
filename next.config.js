@@ -82,10 +82,27 @@ const nextConfig = {
     ]
   },
   async headers() {
+    const csp = [
+      "default-src 'self'",
+      "base-uri 'self'",
+      "object-src 'none'",
+      "frame-ancestors 'none'",
+      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://va.vercel-scripts.com https://static.cloudflareinsights.com https://challenges.cloudflare.com",
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: blob: https://media.sathian.ai https://*.supabase.co https://www.googletagmanager.com https://*.google-analytics.com https://www.google.com https://www.google.ca https://stats.g.doubleclick.net",
+      "font-src 'self' data:",
+      "connect-src 'self' https://*.supabase.co https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com https://stats.g.doubleclick.net https://va.vercel-scripts.com https://cloudflareinsights.com https://challenges.cloudflare.com",
+      "media-src 'self' blob: https://media.sathian.ai https://*.supabase.co",
+      "frame-src 'self' https://challenges.cloudflare.com https://www.youtube.com https://www.youtube-nocookie.com",
+      "form-action 'self'",
+      'upgrade-insecure-requests',
+    ].join('; ')
+
     return [
       {
         source: '/(.*)',
         headers: [
+          { key: 'Content-Security-Policy', value: csp },
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'X-Frame-Options', value: 'DENY' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
