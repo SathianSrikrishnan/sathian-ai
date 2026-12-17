@@ -1,17 +1,7 @@
-.section { scroll-margin-top: 100px; margin: 0 0 4rem; color: #26362e; }
+.section { scroll-margin-top: 100px; margin: 0 0 3.5rem; color: var(--minimal-ink, #26362e); }
+.section .heading { align-items: baseline; }
 .section .heading h2 { color: var(--minimal-ink, #26362e); font-family: Iowan Old Style, Baskerville, Georgia, serif; font-size: clamp(32px, 4vw, 43px); font-weight: 600; letter-spacing: -.035em; line-height: 1; text-transform: none; margin: 0; }
-.banner { display: grid; grid-template-columns: minmax(140px, 230px) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem); padding: clamp(1rem, 3vw, 2.5rem); background: #f6f2e9; border-block: 1px solid #d9d5cb; }
-.mark { display: block; max-width: 230px; }
-.mark img { display: block; width: 100%; height: auto; }
-.copy { min-width: 0; }
-.copy p { font-size: 1rem; line-height: 1.7; max-width: 42ch; }
-.cta { display: inline-flex; gap: 1rem; align-items: center; min-height: 44px; margin-top: 1rem; padding: .6rem 1rem; background: #26362e; color: #fff !important; text-decoration: none; font-weight: 600; border-radius: 3px; }
-.cta:hover { background: #3e5145; }
-.address { display: block; font-size: .8rem; margin-top: .65rem; }
-.profiles { display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; padding: 1rem 0; }
-.profiles a, .more a { color: inherit; display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; text-underline-offset: 4px; font-size: .9rem; }
-.profiles a:hover, .more a:hover { text-decoration: underline; }
-.more { padding-top: .6rem; }
-.section a:focus-visible { outline: 3px solid #aa4b25; outline-offset: 5px; }
-@media (max-width: 600px) { .banner { grid-template-columns: 116px minmax(0, 1fr); gap: 1rem; padding: 1rem; } .copy p { font-size: .9rem; line-height: 1.55; } .cta { font-size: .85rem; padding: .5rem .75rem; gap: .5rem; } }
-@media (max-width: 360px) { .banner { grid-template-columns: 1fr; } .mark { width: 140px; } }
+.profiles { display: flex; flex-wrap: wrap; gap: 10px 12px; padding: 1.25rem 0 0; }
+.profiles a { color: var(--minimal-ink, #26362e); display: inline-flex; align-items: center; gap: .35rem; min-height: 42px; padding: 0 16px; border: 1px solid var(--minimal-rule, #d9d5cb); border-radius: 999px; background: rgba(255, 250, 240, 0.55); text-decoration: none; font-size: .9rem; font-weight: 500; transition: border-color .15s ease, color .15s ease; }
+.profiles a:hover { border-color: var(--minimal-rust, #aa4b25); color: var(--minimal-rust, #aa4b25); }
+.section a:focus-visible { outline: 3px solid #aa4b25; outline-offset: 4px; }

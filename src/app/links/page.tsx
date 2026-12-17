@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 
 import { SiteNav } from '@/components/SiteNav'
-import { FollowSath } from '@/components/FollowSath'
 import { WorkshopFooter } from '@/components/WorkshopFooter'
 import { personalSocialLinks, toothFairySocialLinks } from '@/lib/social-links'
 
@@ -10,16 +9,16 @@ export const metadata: Metadata = {
   description: "Sathian's maintained profiles, projects, writing, events, and public channels in one place.",
   alternates: { canonical: '/links' },
   openGraph: {
-    title: 'Tech Talk with Sath | Find Sathian online',
-    description: 'Toronto events, ideas, and good people. Follow my picks and come say hi.',
+    title: 'Links | Sathian Srikrishnan',
+    description: "Sathian's maintained profiles, projects, writing, events, and public channels in one place.",
     url: 'https://sathian.ai/links',
-    images: [{ url: '/tech-talk/social-preview.png', width: 1200, height: 628, alt: 'Tech Talk with Sath — follow on lu.ma/sath' }],
+    images: [{ url: '/village/performance-nov2/founder-film-poster.webp', width: 1280, height: 720, alt: 'Sathian Srikrishnan — Founder, Tooth Fairy Bank' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Tech Talk with Sath | Find Sathian online',
-    description: 'Toronto events, ideas, and good people. Follow my picks and come say hi.',
-    images: ['/tech-talk/social-preview.png'],
+    title: 'Links | Sathian Srikrishnan',
+    description: "Sathian's maintained profiles, projects, writing, events, and public channels in one place.",
+    images: ['/village/performance-nov2/founder-film-poster.webp'],
   },
 }
 
@@ -41,8 +40,6 @@ export default function LinksPage() {
           <h1>A few ways in.</h1>
           <p>Current projects, writing, and the channels where I share work in progress.</p>
         </header>
-
-        <FollowSath showMore={false} />
 
         <section aria-labelledby="personal-links">
           <h2 id="personal-links">Sathian</h2>

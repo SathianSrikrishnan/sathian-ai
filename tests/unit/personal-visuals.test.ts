@@ -20,7 +20,9 @@ describe('requested homepage artwork correction', () => {
 
   it('uses Sathian’s fast founder photo in the hero and removes the five accordion cards', () => {
     const home = read('src/components/home/HomeClient.tsx')
-    expect(home).toContain('/village/performance-nov2/founder-film-poster.webp')
+    const config = read('src/content/founder-intro-video.ts')
+    expect(home).toContain('<FounderHeroMedia />')
+    expect(config).toContain('/village/performance-nov2/founder-film-poster.webp')
     expect(home).not.toContain('founder-quick-questions')
     expect(home).not.toContain('<HomeHeroCarousel />')
     expect(home).not.toContain('<ArtworkCarousel ')

@@ -2,6 +2,7 @@
 // the tracked links ship as client islands.
 import Image from 'next/image'
 import { FollowSath } from '@/components/FollowSath'
+import { FounderHeroMedia } from '@/components/home/FounderHeroMedia'
 import Link from 'next/link'
 
 import { SiteFooter } from '@/components/SiteFooter'
@@ -85,16 +86,7 @@ export function HomeClient({ writings }: HomeClientProps) {
               <a href="#verify" className="about-button">Verify my work</a>
             </div>
           </div>
-          <figure className="founder-hero-media">
-            <Image
-              src="/village/performance-nov2/founder-film-poster.webp"
-              alt="Sathian Srikrishnan at his desk in Toronto with Proof of Growth and a Tooth Fairy Bank US dollar vault"
-              width={1280}
-              height={720}
-              sizes="(max-width: 760px) 100vw, 520px"
-              priority
-            />
-          </figure>
+          <FounderHeroMedia />
         </header>
 
         <section id="verify" className="minimal-section minimal-container founder-proof-strip" aria-labelledby="verify-heading">
