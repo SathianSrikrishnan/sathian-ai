@@ -19,28 +19,41 @@ function isRateLimited(ip: string): boolean {
   return false
 }
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+
 export async function POST(request: NextRequest) {
   try {
+    const origin = request.headers.get('origin')
+    if (origin !== new URL(request.url).origin) {
+      return NextResponse.json({ error: 'Invalid origin' }, { status: 403 })
+    }
+    if (!request.headers.get('content-type')?.toLowerCase().startsWith('application/json')) {
+      return NextResponse.json({ error: 'A JSON request is required' }, { status: 415 })
+    }
+
     const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'
     if (isRateLimited(ip)) {
       return NextResponse.json({ error: 'Too many submissions' }, { status: 429 })
     }
 
-    const { email } = await request.json()
+    const body = await request.json()
+    if (typeof body?.company === 'string' && body.company.trim()) {
+      return NextResponse.json({ ok: true })
+    }
+    const email = typeof body?.email === 'string' ? body.email.trim().toLowerCase() : ''
 
-    if (!email || typeof email !== 'string' || !email.includes('@') || email.length > 200) {
+    if (!email || email.length > 200 || !EMAIL_RE.test(email)) {
       return NextResponse.json({ error: 'Invalid email' }, { status: 400 })
     }
 
-    // Send Telegram notification (immediate visibility)
+    // Send Telegram notification (immediate visibility, plain text to prevent Markdown injection)
     if (TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID) {
       fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           chat_id: TELEGRAM_CHAT_ID,
-          text: `📧 *Waitlist Signup*\n\n${email}\n\n_via sathian.ai/toothfairy_`,
-          parse_mode: 'Markdown'
+          text: `Waitlist Signup\n\n${email}\n\nvia sathian.ai/toothfairy`,
         })
       }).catch(() => {})
     }

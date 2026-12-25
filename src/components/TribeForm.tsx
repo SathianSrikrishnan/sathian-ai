@@ -7,6 +7,7 @@ import { trackSiteEvent } from '@/lib/site-analytics'
 // Reuses the Proof interest endpoint; source "tribe" and a [Tribe] note prefix mark these requests in the owner email.
 export function TribeForm() {
   const [requestId, setRequestId] = useState(() => crypto.randomUUID())
+  const [startedAt] = useState(() => Date.now())
   const [status, setStatus] = useState<'idle' | 'saving' | 'done' | 'error'>('idle')
   const [message, setMessage] = useState('')
 
@@ -31,6 +32,7 @@ export function TribeForm() {
           feedback: note,
           company: data.get('company'),
           requestId,
+          startedAt,
           source: 'tribe',
         }),
       })
